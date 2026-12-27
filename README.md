@@ -18,3 +18,8 @@ Mở `index.html` bằng trình duyệt. Ví dụ link cá nhân hoá:
 - Ảnh Phương Nhi: `assets/phuong-nhi-graduation.jpeg`
 - Nội dung, màu sắc, thời gian, số điện thoại và link bản đồ: sửa trong `index.html`.
 - Nếu muốn tên khách có dấu hoặc khoảng trắng, URL-encode tên; ví dụ `?to=Nguyễn%20An`.
+
+## Bộ font hiện tại
+- Tiêu đề: **Bodoni Moda** (lựa chọn 4 — Luxury Magazine).
+- Nội dung: **DM Sans** (lựa chọn 1).
+- Chữ ký: **Italianno** (lựa chọn 9).
