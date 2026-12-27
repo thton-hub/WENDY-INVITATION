@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f0e5">
+<title>Phương Nhi — Graduation Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f8f1e7;--paper:#fffdf8;--wine:#81394d;--wine2:#a45c6c;--ink:#243653;--muted:#887d72;--gold:#cbb89c}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}
+body{background:var(--cream);overflow-x:hidden}
+button,a{font:inherit}button{cursor:pointer}
+#app{min-height:100svh;position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(248,241,231,.88),rgba(255,253,248,.72)),url('assets/floral-background.png') center/cover fixed}
+#app:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(129,57,77,.07))}
+.page{display:none;min-height:100svh;padding:34px clamp(20px,6vw,90px);animation:pageIn .75s ease both}
+.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--wine);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.cover{flex-direction:column;position:relative;max-width:1600px;width:100%;margin:auto}
+.cover-main{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:32px 4vw 90px}
+.cover-copy{padding-left:2vw}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--wine);font-weight:700}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(68px,10vw,148px);line-height:.78;letter-spacing:-.055em;text-transform:uppercase;margin:28px 0 34px;color:var(--wine);font-weight:500}
+.cover h1 span{display:block;color:var(--ink);font-style:italic}
+.cover h1 em{font-style:italic}
+.rule{width:72px;height:1px;background:var(--wine);margin:0 0 22px}
+.name{font-size:14px;letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.school{font-size:11px;line-height:1.9;letter-spacing:.12em;text-transform:uppercase;margin-top:12px;color:#625e59}
+.date-big{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,34px);letter-spacing:.17em;color:var(--wine);margin-top:32px}
+.photo-wrap{justify-self:center;position:relative;width:min(100%,440px);padding:13px 13px 48px;background:#fffdf8;box-shadow:0 24px 55px #493b3022;transform:rotate(2.2deg)}
+.photo-wrap:after{content:"THE GRADUATION DAY";position:absolute;bottom:17px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.2em;color:var(--ink)}
+.photo-wrap img{display:block;width:100%;height:clamp(330px,49vw,520px);object-fit:cover;object-position:center 38%}
+.envelope-area{position:absolute;bottom:24px;left:0;right:0;text-align:center}
+.envelope{width:clamp(180px,25vw,260px);height:128px;border:0;background:linear-gradient(145deg,#a65e70,#783448);border-radius:5px;box-shadow:0 16px 28px #59314135;position:relative;overflow:hidden;transition:transform .3s}
+.envelope:hover{transform:translateY(-7px)}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0}
+.envelope:before{background:#c17b89;clip-path:polygon(0 0,100% 0,50% 66%)}
+.envelope:after{background:#6f2e43;clip-path:polygon(0 100%,50% 44%,100% 100%)}
+.seal{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-15%);width:38px;height:38px;border-radius:50%;background:#eaded1;color:var(--wine);display:grid;place-items:center;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;box-shadow:0 2px 8px #32152233}
+.envelope-hint{font-size:10px;letter-spacing:.18em;color:var(--wine);margin-top:8px;text-transform:uppercase}
+.stage{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
+.stage.show{display:block}
+.curtain{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#64263b 0,#7d344a 9%,#8d4357 17%,#68283e 25%);box-shadow:inset -18px 0 25px #3e142c55;transition:transform 1.25s cubic-bezier(.72,0,.2,1)}
+.curtain.left{left:0;transform:translateX(-102%)}
+.curtain.right{right:0;transform:translateX(102%);background:repeating-linear-gradient(90deg,#68283e 0,#8d4357 9%,#7d344a 17%,#64263b 25%);box-shadow:inset 18px 0 25px #3e142c55}
+.stage.show .curtain.left{transform:translateX(0)}
+.stage.show .curtain.right{transform:translateX(0)}
+.stage.open .curtain.left{transform:translateX(-105%)}
+.stage.open .curtain.right{transform:translateX(105%)}
+.invite-page,.info-page,.thanks-page{width:min(100%,1000px);margin:auto;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.paper-card{width:min(100%,760px);padding:clamp(30px,6vw,70px);background:rgba(255,253,248,.88);border:1px solid #d9c8b4;box-shadow:0 22px 65px #47372a1c;position:relative}
+.paper-card:before{content:"";position:absolute;inset:10px;border:1px solid #e8d9c8;pointer-events:none}
+.small-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--wine);font-weight:700}
+.invite-title{font-family:'Playfair Display',serif;color:var(--wine);font-size:clamp(38px,7vw,72px);line-height:1.08;margin:24px 0 10px;font-weight:500}
+.guest-line{font-family:'Playfair Display',serif;font-style:italic;color:var(--ink);font-size:clamp(24px,4vw,38px);margin:16px 0 22px;overflow-wrap:anywhere}
+.invite-copy{font-family:'Playfair Display',serif;font-size:clamp(17px,2.3vw,22px);line-height:1.75;color:#5e514b;max-width:570px;margin:0 auto}
+.english{font-family:'Playfair Display',serif;font-style:italic;color:#806d61;font-size:17px;line-height:1.7;margin:12px auto 0;max-width:540px}
+.signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--wine);font-size:25px;margin-top:25px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{border:1px solid var(--wine);background:var(--wine);color:#fffaf4;padding:12px 23px;border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:10px;font-weight:700;transition:.2s}
+.btn:hover{background:#65283c;transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--wine)}
+.btn.secondary:hover{background:#f1e5dc}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,64px);font-weight:500;color:var(--wine);margin:16px 0 30px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin:10px auto 0;max-width:650px}
+.info-item{background:#f8f0e7;border:1px solid #eadbca;padding:19px}
+.info-item.full{grid-column:1/-1}
+.info-item .label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:8px}
+.info-item .value{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);line-height:1.45}
+.map-link{display:inline-block;margin-top:8px;color:var(--wine);font-size:11px;font-weight:700;text-decoration:none;border-bottom:1px solid #bd8c94;padding-bottom:2px}
+.map-link:hover{color:#4f1f32}
+.note{font-family:'Playfair Display',serif;font-style:italic;color:#76665b;font-size:18px;line-height:1.6;margin:26px auto 0;max-width:580px}
+.contact-number{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,46px);color:var(--ink);margin:15px 0}
+.thanks-title{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,82px);font-style:italic;color:var(--wine);font-weight:500;margin:20px 0}
+.thanks-copy{font-family:'Playfair Display',serif;font-size:21px;line-height:1.7;color:#62534c;max-width:550px;margin:auto}
+.footer-mark{margin-top:32px;color:var(--wine);font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+@media(max-width:700px){
+ #app{background:linear-gradient(90deg,rgba(248,241,231,.91),rgba(255,253,248,.82)),url('assets/floral-background.png') center/cover fixed}
+ .page{padding:24px 18px}.cover-main{grid-template-columns:1fr;gap:28px;padding:38px 4px 150px;text-align:center}
+ .cover-copy{padding:0}.cover h1{font-size:clamp(64px,18vw,100px);margin:22px 0 25px}.rule{margin:0 auto 18px}
+ .photo-wrap{width:min(72%,310px);padding:9px 9px 38px}.photo-wrap img{height:clamp(230px,70vw,330px)}
+ .photo-wrap:after{bottom:13px;font-size:8px}.envelope-area{bottom:12px}.envelope{height:100px}
+ .topline{font-size:8px}.info-grid{grid-template-columns:1fr}.info-item.full{grid-column:auto}
+ .paper-card{padding:38px 23px}.invite-page,.info-page,.thanks-page{padding:26px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="cover" class="page cover active">
+    <div class="topline"><span>Class of 2026</span><span>10 · 01 · 2027</span></div>
+    <div class="cover-main">
+      <section class="cover-copy">
+        <div class="eyebrow">A new chapter begins</div>
+        <h1><span>Lễ</span><em>Tốt</em><br><em>Nghiệp</em></h1>
+        <div class="rule"></div>
+        <div class="name">Phương Nhi</div>
+        <div class="school">Đại học Ngân hàng<br>TP. Hồ Chí Minh</div>
+        <div class="date-big">10.01.2027</div>
+      </section>
+      <div class="photo-wrap"><img src="assets/phuong-nhi-graduation.jpeg" alt="Ảnh tốt nghiệp của Phương Nhi"></div>
+    </div>
+    <div class="envelope-area">
+      <button class="envelope" id="openLetter" aria-label="Mở thư mời"><span class="seal">N</span></button>
+      <div class="envelope-hint">Nhấn vào lá thư để mở</div>
+    </div>
+  </main>
+
+  <section id="invite" class="page invite-page">
+    <div class="paper-card">
+      <div class="small-label">A little invitation · 2027</div>
+      <div class="invite-title">Thư mời</div>
+      <div class="invite-copy">Phương Nhi trân trọng<br>kính mời</div>
+      <div class="guest-line" id="guestName">bạn thân mến</div>
+      <div class="invite-copy">đến chung vui và lưu giữ cùng Nhi một dấu mốc thật đáng nhớ trong hành trình trưởng thành.</div>
+      <div class="english">It would mean so much to have you by my side as I celebrate this special milestone.</div>
+      <div class="signature">With love, Wendy</div>
+      <div class="actions">
+        <button class="btn secondary" data-go="cover">Quay lại</button>
+        <button class="btn" data-go="info">Thông tin buổi lễ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" class="page info-page">
+    <div class="paper-card">
+      <div class="small-label">Save the date</div>
+      <div class="section-title">Thông tin buổi lễ</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="label">Thời gian</div>
+          <div class="value">Sunday<br>10th January 2027<br>10:30 AM</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Địa điểm</div>
+          <div class="value">Đại học Ngân hàng<br>TP. Hồ Chí Minh</div>
+          <a class="map-link" href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36" target="_blank" rel="noopener">Mở Google Maps ↗</a>
+        </div>
+        <div class="info-item">
+          <div class="label">Gửi xe máy</div>
+          <div class="value">Cổng 16</div>
+          <a class="map-link" href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8" target="_blank" rel="noopener">Chỉ đường đến cổng 16 ↗</a>
+        </div>
+        <div class="info-item">
+          <div class="label">Gửi ô tô</div>
+          <div class="value">Cổng 17</div>
+          <a class="map-link" href="https://maps.app.goo.gl/9pGqVjM7f1GVaXhb9" target="_blank" rel="noopener">Chỉ đường đến cổng 17 ↗</a>
+        </div>
+        <div class="info-item full">
+          <div class="label">Hẹn gặp tại</div>
+          <div class="value">Nhà Hiệu Bộ / Hội trường</div>
+        </div>
+      </div>
+      <div class="note">Sự hiện diện của bạn là niềm vui lớn nhất với tui.</div>
+      <div class="actions">
+        <button class="btn secondary" data-go="invite">Quay lại</button>
+        <button class="btn" data-go="thanks">Tiếp theo</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="thanks" class="page thanks-page">
+    <div class="paper-card">
+      <div class="small-label">A day to remember</div>
+      <div class="thanks-title">Thank you!</div>
+      <div class="thanks-copy">Cảm ơn bạn vì đã có mặt trong ngày đặc biệt này. Nhi thật sự trân trọng tình cảm và sự hiện diện của bạn!</div>
+      <div class="rule" style="margin:26px auto"></div>
+      <div class="small-label">Contact · Phương Nhi</div>
+      <div class="contact-number">0797 341 918</div>
+      <div class="signature">With love, Wendy</div>
+      <div class="actions">
+        <button class="btn secondary" data-go="info">Quay lại</button>
+        <button class="btn" data-go="cover">Về trang đầu</button>
+      </div>
+      <div class="footer-mark">Class of 2026 · Graduation day</div>
+    </div>
+  </section>
+</div>
+<div class="stage" id="stage" aria-hidden="true"><div class="curtain left"></div><div class="curtain right"></div></div>
+<script>
+(() => {
+  const pages = ['cover','invite','info','thanks'];
+  const stage = document.getElementById('stage');
+  const guest = new URLSearchParams(window.location.search).get('to');
+  const cleanGuest = guest ? guest.replace(/\+/g,' ').trim() : '';
+  document.getElementById('guestName').textContent = cleanGuest || 'bạn thân mến';
+
+  function showPage(id, theatrical=false) {
+    if (!pages.includes(id)) return;
+    const current = document.querySelector('.page.active');
+    if (current && current.id === id) return;
+    if (theatrical) {
+      stage.classList.remove('open');
+      stage.classList.add('show');
+      window.setTimeout(() => {
+        if (current) current.classList.remove('active');
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({top:0,behavior:'instant'});
+        stage.classList.add('open');
+        window.setTimeout(() => stage.classList.remove('show','open'), 1350);
+      }, 500);
+    } else {
+      if (current) current.classList.remove('active');
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  }
+  document.getElementById('openLetter').addEventListener('click', () => showPage('invite', true));
+  document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.go)));
+})();
+</script>
+</body>
+</html>
