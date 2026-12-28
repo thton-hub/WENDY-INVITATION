@@ -1255,3 +1255,282 @@ button:disabled {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   VISUAL UPGRADE — WARMER & BOLDER
+========================================= */
+
+:root {
+  /* Nền kem trầm, giảm cảm giác trắng sáng */
+  --cream: #eee3d4;
+  --paper: #f8f0e4;
+
+  /* Chữ đậm và có chiều sâu hơn */
+  --ink: #19283d;
+  --wine: #702c40;
+  --wine2: #873e52;
+  --muted: #66594f;
+  --gold: #b49a75;
+  --pink: #cb9ca5;
+}
+
+/* Tăng độ rõ của chữ toàn website */
+body {
+  color: var(--ink);
+  font-weight: 500;
+  -webkit-font-smoothing: auto;
+}
+
+/* Nền các trang */
+.page {
+  background:
+    linear-gradient(
+      rgba(239, 228, 212, .91),
+      rgba(239, 228, 212, .91)
+    ),
+    url("assets/floral-background.png") center / cover;
+}
+
+/* Nền vân giấy */
+.paper-grain {
+  opacity: .19;
+}
+
+/* Chữ nhỏ trên đầu trang */
+.page-topline,
+.cover-head,
+.cover-bottom {
+  color: #66564c;
+  font-weight: 700;
+}
+
+/* Kicker */
+.kicker {
+  color: var(--wine);
+  font-weight: 800;
+}
+
+/* Tiêu đề bìa */
+.cover-words h1 {
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(60, 35, 35, .08);
+}
+
+.cover-words h1 em {
+  color: #1b2b42;
+  font-weight: 500;
+}
+
+.name-cover {
+  font-weight: 700;
+}
+
+.school-cover {
+  color: #3d3b39;
+  font-weight: 700;
+}
+
+.cover-caption {
+  color: #65564e;
+  font-weight: 600;
+}
+
+.cover-photo figcaption {
+  color: #66564c;
+  font-weight: 700;
+}
+
+/* Thư mời */
+.letter {
+  background: rgba(250, 244, 234, .96);
+  border-color: rgba(180, 154, 117, .85);
+}
+
+.letter-meta,
+.letter-foot {
+  color: #65564c;
+  font-weight: 700;
+}
+
+.letter-intro {
+  color: #702c40;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+.letter h2 {
+  color: #19283d;
+  font-weight: 600;
+}
+
+.guest-name {
+  color: #702c40;
+  font-weight: 600;
+}
+
+.letter-copy {
+  color: #26344a;
+  font-weight: 600;
+}
+
+.letter-english {
+  color: #65564c;
+  font-weight: 600;
+}
+
+.letter-sign {
+  color: #65564c;
+  font-weight: 600;
+}
+
+/* Trang thông tin */
+.details-heading {
+  color: #19283d;
+  font-weight: 600;
+}
+
+.details-heading em {
+  color: #873e52;
+  font-weight: 500;
+}
+
+.date-panel {
+  background: rgba(250, 244, 234, .55);
+  border-color: #b49a75;
+}
+
+.date-panel span {
+  color: #702c40;
+  font-weight: 800;
+}
+
+.date-panel b {
+  font-weight: 700;
+}
+
+.location-item strong {
+  color: #19283d;
+  font-weight: 700;
+}
+
+.detail-label {
+  color: #702c40;
+  font-weight: 800;
+}
+
+.location-item a {
+  color: #702c40;
+  font-weight: 800;
+}
+
+.details-note {
+  color: #65564c;
+  font-weight: 600;
+}
+
+/* Album */
+.album-heading {
+  color: #19283d;
+  font-weight: 600;
+}
+
+.album-heading em {
+  color: #702c40;
+  font-weight: 600;
+}
+
+.album-subtitle {
+  color: #65564c;
+  font-weight: 600;
+}
+
+.photo-slot {
+  background: #faf4e9;
+  box-shadow: 0 10px 30px rgba(54, 35, 30, .15);
+}
+
+.photo-slot figcaption {
+  color: #625247;
+  font-weight: 700;
+}
+
+/* Liên hệ */
+.contact-heading {
+  color: #19283d;
+  font-weight: 600;
+}
+
+.contact-heading em {
+  color: #702c40;
+  font-weight: 600;
+}
+
+.contact-copy {
+  color: #62564e;
+  font-weight: 600;
+}
+
+.contact-list span {
+  color: #702c40;
+  font-weight: 800;
+}
+
+.contact-list strong {
+  color: #19283d;
+  font-weight: 800;
+}
+
+.contact-sign {
+  color: #65564c;
+  font-weight: 600;
+}
+
+/* Nút điều hướng */
+.text-button {
+  color: #62564e;
+  font-weight: 800;
+}
+
+.primary-button {
+  background: #702c40;
+  color: #fffaf2;
+  font-weight: 800;
+}
+
+.primary-button:hover {
+  background: #19283d;
+}
+
+/* Phong bì */
+.tap-label {
+  color: #702c40;
+  font-weight: 800;
+}
+
+/* Trên điện thoại: tăng độ dễ đọc */
+@media (max-width: 700px) {
+  body {
+    font-weight: 500;
+  }
+
+  .page-topline,
+  .cover-head,
+  .cover-bottom {
+    font-weight: 800;
+  }
+
+  .letter-copy,
+  .contact-copy {
+    font-weight: 600;
+  }
+
+  .location-item strong,
+  .contact-list strong {
+    font-weight: 800;
+  }
+
+  .text-button,
+  .primary-button {
+    font-weight: 800;
+  }
+}
