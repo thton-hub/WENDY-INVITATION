@@ -2,1725 +2,434 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f8f1e7">
-<title>Phương Nhi — Graduation Day</title>
-<meta name="description" content="Thư mời tham dự lễ tốt nghiệp của Phương Nhi.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-/* =====================================
-   1. CÀI ĐẶT CHUNG
-===================================== */
-
-:root {
-  --cream: #f8f1e7;
-  --paper: #fffdf8;
-  --wine: #81394d;
-  --wine2: #a45c6c;
-  --pink: #d9aab0;
-  --ink: #243653;
-  --muted: #887d72;
-  --gold: #cbb89c;
-
-  --cover-title-size: clamp(45px, 6vw, 82px);
-  --body-size: 14px;
-  --signature-size: 39px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-height: 100%;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  overflow-x: hidden;
-}
-
-button, a {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-#site {
-  min-height: 100svh;
-  position: relative;
-  isolation: isolate;
-  perspective: 1800px;
-  background:
-    linear-gradient(
-      rgba(248,241,231,.80),
-      rgba(255,253,248,.83)
-    ),
-    url('assets/floral-background.png') center/cover fixed;
-}
-
-/* Lớp hoa trang trí */
-
-#site::before {
-  content: "✿";
-  position: fixed;
-  top: 35px;
-  right: 35px;
-  color: var(--wine);
-  opacity: .09;
-  font-size: 110px;
-  pointer-events: none;
-  z-index: -1;
-}
-
-#site::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 48%,
-    rgba(129,57,77,.09)
-  );
-}
-
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 30;
-  opacity: .12;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
-}
-
-/* =====================================
-   2. HIỆU ỨNG LẬT TRANG
-===================================== */
-
-.page {
-  display: none;
-  width: 100%;
-  min-height: 100svh;
-  padding: 35px clamp(20px, 6vw, 90px);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  transform-origin: left center;
-  position: relative;
-}
-
-.page.active {
-  display: flex;
-  flex-direction: column;
-  animation: pageEnter .75s ease both;
-}
-
-.page.flip-out {
-  display: flex;
-  pointer-events: none;
-  animation: flipOut .75s ease-in both;
-  z-index: 2;
-}
-
-.page.flip-in {
-  display: flex;
-  pointer-events: none;
-  transform-origin: right center;
-  animation: flipIn .75s ease-out both;
-  z-index: 3;
-}
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes flipOut {
-  0% {
-    opacity: 1;
-    transform: perspective(1800px) rotateY(0deg);
-  }
-  100% {
-    opacity: .15;
-    transform: perspective(1800px) rotateY(-90deg);
-  }
-}
-
-@keyframes flipIn {
-  0% {
-    opacity: .15;
-    transform: perspective(1800px) rotateY(90deg);
-  }
-  100% {
-    opacity: 1;
-    transform: perspective(1800px) rotateY(0deg);
-  }
-}
-
-/* =====================================
-   3. TYPOGRAPHY
-===================================== */
-
-.kicker {
-  color: var(--wine);
-  font-size: 10px;
-  letter-spacing: .3em;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.short-rule {
-  width: 65px;
-  height: 1px;
-  background: var(--wine);
-  margin: 25px 0;
-}
-
-.page-topline,
-.cover-head,
-.cover-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  color: var(--wine);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-.page-topline {
-  width: 100%;
-  padding-bottom: 15px;
-  border-bottom: 1px solid rgba(129,57,77,.2);
-}
-
-/* =====================================
-   4. PAGE 1 — COVER
-===================================== */
-
-.cover-page {
-  min-height: 100svh;
-  justify-content: center;
-  max-width: 1600px;
-  margin: auto;
-}
-
-.cover-head {
-  border-bottom: 1px solid rgba(129,57,77,.2);
-  padding: 5px 1vw 20px;
-}
-
-.cover-layout {
-  flex: 1;
-  display: grid;
-  grid-template-columns: .92fr 1.08fr;
-  align-items: center;
-  gap: clamp(35px, 6vw, 90px);
-  padding: 40px 2vw 85px;
-}
-
-.cover-words {
-  order: 2;
-  padding: 15px 0;
-}
-
-.cover-words .kicker {
-  margin-bottom: 28px;
-}
-
-.cover-words h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: var(--cover-title-size);
-  font-weight: 500;
-  line-height: .98;
-  letter-spacing: -.05em;
-  color: var(--wine);
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.cover-words h1 em {
-  color: var(--ink);
-  font-weight: 400;
-}
-
-.name-cover {
-  color: var(--ink);
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: .15em;
-  margin: 0;
-}
-
-.school-cover {
-  color: #756b62;
-  font-size: 10px;
-  letter-spacing: .14em;
-  line-height: 2;
-  margin-top: 12px;
-}
-
-.cover-date {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  letter-spacing: .15em;
-  color: var(--wine);
-  margin-top: 28px;
-}
-
-.cover-caption {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #88776a;
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 18px;
-}
-
-.cover-photo {
-  order: 1;
-  width: 100%;
-  height: min(70vh, 690px);
-  min-height: 390px;
-  margin: 0;
-  padding: 12px 12px 48px;
-  background: var(--paper);
-  box-shadow: 0 22px 60px rgba(73,59,48,.16);
-  transform: rotate(-1.5deg);
-  position: relative;
-}
-
-.cover-photo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center 38%;
-}
-
-.cover-photo figcaption {
-  position: absolute;
-  bottom: 17px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--ink);
-  font-size: 9px;
-  letter-spacing: .25em;
-}
-
-.cover-bottom {
-  padding: 15px 1vw 5px;
-  border-top: 1px solid rgba(129,57,77,.2);
-}
-
-/* =====================================
-   5. PHONG BÌ MỞ THƯ
-===================================== */
-
-.envelope-button {
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 0;
-  background: transparent;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-}
-
-.envelope {
-  width: 170px;
-  height: 95px;
-  position: relative;
-  display: block;
-  filter: drop-shadow(0 10px 13px #57304435);
-  transition: transform .3s;
-}
-
-.envelope-button:hover .envelope {
-  transform: translateY(-5px);
-}
-
-.env-back {
-  position: absolute;
-  inset: 0;
-  background: #d9aeb0;
-}
-
-.env-letter {
-  position: absolute;
-  width: 85%;
-  height: 78%;
-  background: #fffaf1;
-  left: 7.5%;
-  top: -5%;
-  z-index: 1;
-  text-align: center;
-  padding-top: 18px;
-  color: var(--wine);
-  font-family: 'Playfair Display', serif;
-  transition: transform .6s;
-}
-
-.env-letter b {
-  display: block;
-  font-size: 11px;
-  letter-spacing: .1em;
-}
-
-.env-letter small {
-  display: block;
-  font-size: 9px;
-  margin-top: 6px;
-}
-
-.env-front {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: #b97886;
-  clip-path: polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
-}
-
-.env-flap {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: #d59ba5;
-  clip-path: polygon(0 0,100% 0,50% 64%);
-  transform-origin: top center;
-  transition: transform .6s;
-}
-
-.wax-seal {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: 55%;
-  transform: translate(-50%,-50%);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #f2e5d7;
-  color: var(--wine);
-  display: grid;
-  place-items: center;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 18px;
-}
-
-.envelope-button:hover .env-flap {
-  transform: rotateX(180deg);
-}
-
-.tap-label {
-  color: var(--wine);
-  font-size: 9px;
-  letter-spacing: .2em;
-  font-weight: 700;
-}
-
-/* =====================================
-   6. RÈM SÂN KHẤU
-===================================== */
-
-.curtain {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 52%;
-  z-index: 50;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    90deg,
-    #64263b 0,
-    #7d344a 9%,
-    #91485b 17%,
-    #68283e 25%
-  );
-  box-shadow: inset -18px 0 25px #3e142c55;
-  transition: transform 1.25s cubic-bezier(.72,0,.2,1);
-}
-
-.curtain-left {
-  left: 0;
-  transform: translateX(-105%);
-}
-
-.curtain-right {
-  right: 0;
-  transform: translateX(105%);
-}
-
-.curtain.open-left {
-  transform: translateX(0);
-}
-
-.curtain.open-right {
-  transform: translateX(0);
-}
-
-.curtain.leave-left {
-  transform: translateX(-105%);
-}
-
-.curtain.leave-right {
-  transform: translateX(105%);
-}
-
-/* =====================================
-   7. PAGE 2 — INVITATION
-===================================== */
-
-.invitation-page,
-.album-page,
-.details-page,
-.contact-page {
-  align-items: center;
-}
-
-.letter {
-  position: relative;
-  width: min(100%, 760px);
-  min-height: 590px;
-  margin: auto;
-  padding: 55px clamp(28px, 8vw, 90px) 40px;
-  background: rgba(255,253,248,.96);
-  border: 1px solid #dfcdbb;
-  box-shadow: 0 25px 70px #47372a22;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.letter::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid #eadbca;
-  pointer-events: none;
-}
-
-.letter-meta,
-.letter-foot {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--wine);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .2em;
-}
-
-.letter-meta {
-  padding-bottom: 14px;
-  border-bottom: 1px solid #e6d9ca;
-}
-
-.letter-flower {
-  position: absolute;
-  top: 90px;
-  right: 55px;
-  font-size: 40px;
-  color: var(--pink);
-  opacity: .7;
-}
-
-.letter-intro {
-  font-size: 9px;
-  letter-spacing: .24em;
-  color: #a18a78;
-  margin-top: 38px;
-}
-
-.letter h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(65px, 10vw, 100px);
-  line-height: 1;
-  font-weight: 400;
-  color: var(--wine);
-  margin: 8px 0 18px;
-}
-
-.guest-name {
-  display: inline-block;
-  min-width: 190px;
-  max-width: 100%;
-  padding: 8px 15px;
-  border-bottom: 1px solid var(--wine);
-  color: var(--wine);
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 4vw, 36px);
-  font-style: italic;
-  overflow-wrap: anywhere;
-}
-
-.letter-divider {
-  width: 90px;
-  height: 1px;
-  background: #d9c6b3;
-  margin: 22px auto;
-}
-
-.letter-copy {
-  max-width: 500px;
-  color: #62564e;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.letter-english {
-  color: #8a7769;
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  font-style: italic;
-  margin-top: 10px;
-}
-
-.letter-sign {
-  font-family: 'Dancing Script', cursive;
-  font-size: var(--signature-size);
-  line-height: 1.2;
-  color: var(--wine);
-  margin: 18px 0 30px;
-}
-
-.letter-sign em {
-  font-size: 43px;
-}
-
-.letter-foot {
-  margin-top: auto;
-  padding-top: 17px;
-  border-top: 1px solid #e6d9ca;
-}
-
-/* =====================================
-   8. BUTTONS
-===================================== */
-
-.page-actions {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin: 25px auto 0;
-}
-
-.text-button,
-.primary-button {
-  border: 0;
-  background: transparent;
-  padding: 13px 18px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .13em;
-  transition: .25s;
-}
-
-.text-button {
-  color: var(--wine);
-}
-
-.text-button:hover {
-  transform: translateX(-4px);
-}
-
-.primary-button {
-  background: var(--wine);
-  color: #fffaf4;
-  box-shadow: 0 6px 16px #81394d24;
-}
-
-.primary-button:hover {
-  background: #65283c;
-  transform: translateY(-3px);
-}
-
-.light-button {
-  color: #f8eee4;
-}
-
-.pale-button {
-  color: var(--wine);
-  background: #f7e9df;
-}
-
-/* =====================================
-   9. PAGE 3 — DETAILS
-===================================== */
-
-.details-page {
-  justify-content: center;
-  text-align: center;
-}
-
-.details-page .page-topline {
-  margin-bottom: 30px;
-}
-
-.light-kicker {
-  color: #b87986;
-}
-
-.details-heading {
-  font-family: 'Playfair Display', serif;
-  color: var(--wine);
-  font-size: clamp(45px, 7vw, 75px);
-  font-weight: 400;
-  line-height: 1;
-  margin: 15px 0 25px;
-}
-
-.details-heading em {
-  color: var(--ink);
-  font-weight: 400;
-}
-
-.date-panel {
-  width: min(100%, 290px);
-  padding: 22px;
-  margin: 0 auto 28px;
-  border-top: 1px solid #cba8a0;
-  border-bottom: 1px solid #cba8a0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--wine);
-}
-
-.date-panel span {
-  font-size: 9px;
-  letter-spacing: .22em;
-  font-weight: 700;
-}
-
-.date-panel strong {
-  font-family: 'Playfair Display', serif;
-  font-size: 78px;
-  line-height: 1.1;
-  font-weight: 400;
-}
-
-.date-panel b {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  margin-top: 12px;
-  color: var(--ink);
-  font-weight: 400;
-}
-
-.location-list {
-  width: min(100%, 750px);
-  margin: auto;
-  text-align: left;
-  background: rgba(255,253,248,.84);
-  border: 1px solid #e5d5c5;
-  padding: 12px 25px;
-}
-
-.location-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 19px 0;
-  border-bottom: 1px solid #eaded2;
-}
-
-.location-item:last-child {
-  border-bottom: 0;
-}
-
-.location-item strong {
-  display: block;
-  color: var(--ink);
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  line-height: 1.5;
-  margin-top: 7px;
-}
-
-.detail-label {
-  font-size: 8px;
-  letter-spacing: .2em;
-  color: var(--wine);
-  font-weight: 700;
-}
-
-.location-item a {
-  color: var(--wine);
-  text-decoration: none;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  white-space: nowrap;
-  border-bottom: 1px solid #bd8c94;
-  padding-bottom: 3px;
-}
-
-.details-note {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 16px;
-  color: #76665b;
-  margin: 25px auto 0;
-}
-
-/* =====================================
-   10. PAGE 4, 5, 6 — PHOTO ALBUM
-===================================== */
-
-.album-page {
-  justify-content: center;
-  text-align: center;
-}
-
-.album-page .page-topline {
-  margin-bottom: 24px;
-}
-
-.album-heading {
-  font-family: 'Playfair Display', serif;
-  color: var(--wine);
-  font-weight: 400;
-  font-size: clamp(46px, 7vw, 75px);
-  line-height: .95;
-  margin: 12px 0 15px;
-}
-
-.album-heading em {
-  color: var(--ink);
-}
-
-.album-subtitle {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #88776a;
-  font-size: 15px;
-  margin: 0 0 25px;
-}
-
-.photo-grid {
-  width: min(100%, 1000px);
-  margin: 15px auto 0;
-  display: grid;
-  gap: 20px;
-  align-items: center;
-  justify-items: center;
-}
-
-.photo-slot {
-  background: var(--paper);
-  padding: 10px 10px 36px;
-  margin: 0;
-  box-shadow: 0 12px 35px #47372a20;
-  border: 1px solid #eadbca;
-  position: relative;
-  overflow: hidden;
-}
-
-.photo-slot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.photo-slot figcaption {
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  right: 0;
-  color: var(--ink);
-  font-size: 8px;
-  letter-spacing: .18em;
-}
-
-/* Trang 4: Một ảnh dọc */
-
-.one-photo-page4 {
-  grid-template-columns: 1fr;
-}
-
-.one-photo-page4 .photo-slot {
-  width: min(100%, 320px);
-  height: min(48vh, 440px);
-}
-
-/* Trang 5: Ba ảnh */
-
-.three-photos {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.three-photos .photo-slot {
-  width: 100%;
-  height: min(42vh, 360px);
-}
-
-.three-photos .photo-slot:nth-child(1) {
-  transform: rotate(-2deg);
-}
-
-.three-photos .photo-slot:nth-child(2) {
-  transform: translateY(15px);
-}
-
-.three-photos .photo-slot:nth-child(3) {
-  transform: rotate(2deg);
-}
-
-/* Trang 6: Collage */
-
-.artistic-collage {
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, minmax(125px, 210px));
-  max-width: 850px;
-  gap: 14px;
-}
-
-.artistic-collage .photo-slot {
-  width: 100%;
-  height: 100%;
-}
-
-.artistic-collage .portrait {
-  grid-row: span 2;
-}
-
-.artistic-collage .landscape {
-  grid-row: span 1;
-}
-
-.artistic-collage .photo-slot:nth-child(1) {
-  transform: rotate(-2deg);
-}
-
-.artistic-collage .photo-slot:nth-child(4) {
-  transform: rotate(2deg);
-}
-
-/* =====================================
-   11. PAGE 7 — CONTACT
-===================================== */
-
-.contact-page {
-  justify-content: center;
-  text-align: center;
-}
-
-.contact-content {
-  width: min(100%, 760px);
-  padding: clamp(35px, 7vw, 70px);
-  margin: auto;
-  background: rgba(129,57,77,.96);
-  color: #fff5ec;
-  box-shadow: 0 25px 70px #47372a30;
-  position: relative;
-  overflow: hidden;
-}
-
-.contact-content::before {
-  content: "✿";
-  position: absolute;
-  right: -35px;
-  bottom: -65px;
-  font-size: 220px;
-  color: #fff;
-  opacity: .07;
-}
-
-.contact-star {
-  font-size: 42px;
-  color: #e8c5b5;
-}
-
-.contact-content h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(55px, 9vw, 90px);
-  font-weight: 400;
-  line-height: .95;
-  margin: 15px 0 25px;
-}
-
-.contact-content h2 em {
-  color: #e8c5b5;
-}
-
-.contact-note {
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  line-height: 1.8;
-  color: #f3e3d9;
-  max-width: 480px;
-  margin: 0 auto 28px;
-}
-
-.contact-list {
-  max-width: 500px;
-  margin: auto;
-}
-
-.contact-list a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 5px 15px;
-  padding: 17px 0;
-  border-top: 1px solid #ffffff45;
-  text-align: left;
-  text-decoration: none;
-  color: #fff8ef;
-}
-
-.contact-list a:last-child {
-  border-bottom: 1px solid #ffffff45;
-}
-
-.contact-list span {
-  font-size: 8px;
-  letter-spacing: .2em;
-  grid-column: 1;
-}
-
-.contact-list strong {
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  font-weight: 400;
-  grid-column: 1;
-}
-
-.contact-list b {
-  font-size: 9px;
-  letter-spacing: .12em;
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-}
-
-.contact-thanks {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 16px;
-  line-height: 1.8;
-  color: #f3e3d9;
-  margin: 30px auto 18px;
-}
-
-.contact-sign {
-  font-size: 9px;
-  letter-spacing: .2em;
-  color: #e8c5b5;
-  margin-top: 25px;
-}
-
-/* =====================================
-   12. RESPONSIVE
-===================================== */
-
-@media(max-width: 700px) {
-
-  #site {
-    background:
-      linear-gradient(
-        rgba(248,241,231,.88),
-        rgba(255,253,248,.88)
-      ),
-      url('assets/floral-background.png') center/cover fixed;
-  }
-
-  .page {
-    padding: 22px 17px;
-  }
-
-  .cover-page {
-    justify-content: flex-start;
-    padding-bottom: 145px;
-  }
-
-  .cover-head {
-    font-size: 8px;
-    padding-bottom: 14px;
-  }
-
-  .cover-layout {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 25px 4px 20px;
-  }
-
-  .cover-photo {
-    order: 1;
-    width: 85%;
-    height: 39vh;
-    min-height: 230px;
-    max-height: 380px;
-    justify-self: center;
-    padding: 9px 9px 38px;
-  }
-
-  .cover-words {
-    order: 2;
-    text-align: center;
-    padding: 0 5px;
-  }
-
-  .cover-words .kicker {
-    margin-bottom: 15px;
-    font-size: 8px;
-  }
-
-  .cover-words h1 {
-    font-size: clamp(43px, 12vw, 65px);
-  }
-
-  .short-rule {
-    margin: 18px auto;
-  }
-
-  .name-cover {
-    font-size: 17px;
-  }
-
-  .school-cover {
-    font-size: 8px;
-  }
-
-  .cover-date {
-    font-size: 17px;
-    margin-top: 15px;
-  }
-
-  .cover-caption {
-    font-size: 13px;
-    margin-top: 10px;
-  }
-
-  .cover-bottom {
-    display: none;
-  }
-
-  .envelope-button {
-    bottom: 18px;
-  }
-
-  .envelope {
-    width: 145px;
-    height: 78px;
-  }
-
-  .page-topline {
-    font-size: 7px;
-    letter-spacing: .12em;
-  }
-
-  .letter {
-    min-height: 0;
-    padding: 38px 23px 28px;
-  }
-
-  .letter-meta,
-  .letter-foot {
-    font-size: 6px;
-  }
-
-  .letter-flower {
-    top: 80px;
-    right: 30px;
-    font-size: 28px;
-  }
-
-  .letter-intro {
-    margin-top: 28px;
-    font-size: 7px;
-  }
-
-  .letter h2 {
-    font-size: 67px;
-  }
-
-  .guest-name {
-    font-size: 27px;
-  }
-
-  .letter-copy {
-    font-size: 12px;
-  }
-
-  .letter-english {
-    font-size: 14px;
-  }
-
-  .letter-sign {
-    font-size: 33px;
-  }
-
-  .letter-sign em {
-    font-size: 36px;
-  }
-
-  .page-actions {
-    gap: 7px;
-    margin-top: 20px;
-  }
-
-  .text-button,
-  .primary-button {
-    padding: 12px 12px;
-    font-size: 8px;
-  }
-
-  .details-heading,
-  .album-heading {
-    font-size: clamp(44px, 12vw, 64px);
-  }
-
-  .date-panel {
-    margin-bottom: 18px;
-  }
-
-  .date-panel strong {
-    font-size: 65px;
-  }
-
-  .location-list {
-    padding: 8px 15px;
-  }
-
-  .location-item {
-    gap: 10px;
-  }
-
-  .location-item strong {
-    font-size: 16px;
-  }
-
-  .location-item a {
-    font-size: 7px;
-  }
-
-  .details-note {
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  .one-photo-page4 .photo-slot {
-    height: 43vh;
-    max-height: 370px;
-  }
-
-  .three-photos {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .three-photos .photo-slot {
-    width: min(75%, 280px);
-    height: 25vh;
-    min-height: 170px;
-  }
-
-  .three-photos .photo-slot:nth-child(2) {
-    transform: none;
-  }
-
-  .artistic-collage {
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, minmax(115px, 150px));
-    gap: 10px;
-  }
-
-  .artistic-collage .portrait,
-  .artistic-collage .landscape {
-    grid-row: span 1;
-  }
-
-  .album-subtitle {
-    font-size: 13px;
-  }
-
-  .contact-content {
-    padding: 35px 22px;
-  }
-
-  .contact-note {
-    font-size: 14px;
-  }
-
-  .contact-list strong {
-    font-size: 22px;
-  }
-
-  .contact-thanks {
-    font-size: 14px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f1e7">
+  <title>Phương Nhi — Graduation Day</title>
+  <meta name="description" content="Thư mời tham dự lễ tốt nghiệp của Phương Nhi.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
+  <div class="paper-grain" aria-hidden="true"></div>
 
-<div class="paper-grain" aria-hidden="true"></div>
+  <div class="curtain curtain-left" id="curtainLeft" aria-hidden="true"></div>
+  <div class="curtain curtain-right" id="curtainRight" aria-hidden="true"></div>
 
-<div class="curtain curtain-left" id="curtainLeft" aria-hidden="true"></div>
-<div class="curtain curtain-right" id="curtainRight" aria-hidden="true"></div>
+  <!-- NHẠC NỀN: đặt file MP3 vào assets/graduation-song.mp3 -->
+  <audio id="bgMusic" preload="none">
+    <source src="assets/graduation-song.mp3" type="audio/mpeg">
+  </audio>
 
-<main id="site">
+  <main id="site">
 
-  <!-- =================================
-       PAGE 1: COVER
-  ================================== -->
+    <!-- TRANG 1: BÌA -->
+    <section class="page active cover-page" id="page1">
 
-  <section class="page active cover-page" id="page1" aria-label="Trang bìa">
+      <div class="cover-head">
+        <span>CLASS OF 2026</span>
+        <span>10 · 01 · 2027</span>
+      </div>
 
-    <div class="cover-head">
-      <span>CLASS OF 2026</span>
-      <span>10 · 01 · 2027</span>
-    </div>
+      <div class="cover-layout">
 
-    <div class="cover-layout">
+        <div class="cover-words">
+          <p class="kicker">A NEW CHAPTER BEGINS</p>
 
-      <div class="cover-words">
+          <h1>
+            GRADUATION<br>
+            <em>CEREMONY</em>
+          </h1>
 
-        <p class="kicker">A NEW CHAPTER BEGINS</p>
+          <div class="short-rule"></div>
 
-        <h1>
-          GRADUATION<br>
-          <em>CEREMONY</em>
-        </h1>
+          <p class="name-cover">PHƯƠNG NHI</p>
 
-        <div class="short-rule"></div>
+          <p class="school-cover">
+            ĐẠI HỌC NGÂN HÀNG<br>
+            TP. HỒ CHÍ MINH
+          </p>
 
-        <p class="name-cover">PHƯƠNG NHI</p>
+          <p class="cover-date">
+            10.01.2027 <span>·</span> 11:00 AM
+          </p>
 
-        <p class="school-cover">
-          ĐẠI HỌC NGÂN HÀNG<br>
-          TP. HỒ CHÍ MINH
-        </p>
+          <p class="cover-caption">
+            One chapter ends, another beautiful journey begins.
+          </p>
+        </div>
 
-        <p class="cover-date">10.01.2027</p>
-
-        <p class="cover-caption">
-          One chapter ends, another beautiful journey begins.
-        </p>
+        <figure class="cover-photo">
+          <img
+            src="assets/phuong-nhi-graduation.jpeg"
+            alt="Phương Nhi trong lễ phục tốt nghiệp"
+          >
+          <figcaption>THE GRADUATION DAY</figcaption>
+        </figure>
 
       </div>
 
-      <figure class="cover-photo">
-        <img
-          src="assets/phuong-nhi-graduation.jpeg"
-          alt="Phương Nhi trong lễ phục tốt nghiệp"
-        >
-        <figcaption>THE GRADUATION DAY</figcaption>
-      </figure>
+      <div class="cover-bottom">
+        <span>A MOMENT TO CELEBRATE</span>
+        <span>PLEASE OPEN YOUR LETTER</span>
+      </div>
 
-    </div>
+      <button
+        class="envelope-button"
+        id="openLetter"
+        type="button"
+        aria-label="Mở thư mời"
+      >
+        <span class="envelope">
+          <span class="env-back"></span>
 
-    <div class="cover-bottom">
-      <span>A MOMENT TO CELEBRATE</span>
-      <span>PLEASE OPEN YOUR LETTER</span>
-    </div>
+          <span class="env-letter">
+            <b>YOU'RE INVITED</b>
+            <small>PHƯƠNG NHI</small>
+          </span>
 
-    <button
-      class="envelope-button"
-      id="openLetter"
-      type="button"
-      aria-label="Mở thư mời"
-    >
-      <span class="envelope">
-        <span class="env-back"></span>
-        <span class="env-letter">
-          <b>YOU'RE INVITED</b>
-          <small>PHƯƠNG NHI</small>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="wax-seal">N</span>
         </span>
-        <span class="env-front"></span>
-        <span class="env-flap"></span>
-        <span class="wax-seal">N</span>
-      </span>
 
-      <span class="tap-label">NHẤN VÀO LÁ THƯ ĐỂ MỞ</span>
-    </button>
-
-  </section>
-
-
-  <!-- =================================
-       PAGE 2: INVITATION
-  ================================== -->
-
-  <section class="page invitation-page" id="page2" aria-label="Thư mời">
-
-    <div class="page-topline">
-      <span>02 / PERSONAL INVITATION</span>
-      <span>PHƯƠNG NHI</span>
-    </div>
-
-    <article class="letter">
-
-      <div class="letter-meta">
-        <span>A SPECIAL DAY</span>
-        <span>10—01—2027</span>
-      </div>
-
-      <div class="letter-flower">⁕</div>
-
-      <p class="letter-intro">PHƯƠNG NHI TRÂN TRỌNG</p>
-
-      <h2>Kính Mời</h2>
-
-      <p class="guest-name" id="guestName">bạn thân mến</p>
-
-      <div class="letter-divider"></div>
-
-      <p class="letter-copy">
-        Đến tham dự lễ tốt nghiệp và cùng Nhi lưu giữ
-        khoảnh khắc đặc biệt này.
-      </p>
-
-      <p class="letter-english">
-        It wouldn't be the same without you.
-      </p>
-
-      <p class="letter-sign">
-        With love,<br>
-        <em>Wendy</em>
-      </p>
-
-      <div class="letter-foot">
-        <span>WITH GRATITUDE</span>
-        <span>✦</span>
-        <span>HCMC · 2027</span>
-      </div>
-
-    </article>
-
-    <div class="page-actions">
-      <button class="text-button" data-go="page1">← QUAY LẠI</button>
-      <button class="primary-button" data-go="page3">
-        XEM THÔNG TIN BUỔI LỄ →
+        <span class="tap-label">
+          NHẤN VÀO LÁ THƯ ĐỂ MỞ
+        </span>
       </button>
-    </div>
 
-  </section>
+    </section>
 
 
-  <!-- =================================
-       PAGE 3: EVENT DETAILS
-  ================================== -->
+    <!-- TRANG 2: THƯ MỜI -->
+    <section class="page invitation-page" id="page2">
 
-  <section class="page details-page" id="page3" aria-label="Thông tin buổi lễ">
-
-    <div class="page-topline">
-      <span>03 / SAVE THE DATE</span>
-      <span>THE BIG DAY</span>
-    </div>
-
-    <p class="kicker">LET'S CELEBRATE TOGETHER</p>
-
-    <h2 class="details-heading">
-      Hẹn gặp<br>
-      <em>tại lễ tốt nghiệp.</em>
-    </h2>
-
-    <div class="date-panel">
-      <span>CHỦ NHẬT</span>
-      <strong>10</strong>
-      <span>THÁNG 01 · 2027</span>
-      <b>10:30 AM</b>
-    </div>
-
-    <div class="location-list">
-
-      <div class="location-item">
-        <div>
-          <span class="detail-label">ĐỊA ĐIỂM</span>
-          <strong>
-            Đại học Ngân hàng<br>
-            TP. Hồ Chí Minh
-          </strong>
-        </div>
-
-        <a
-          href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36"
-          target="_blank"
-          rel="noopener"
-        >
-          OPEN MAP ↗
-        </a>
+      <div class="page-topline">
+        <span>02 / PERSONAL INVITATION</span>
+        <span>PHƯƠNG NHI</span>
       </div>
 
-      <div class="location-item">
-        <div>
-          <span class="detail-label">GỬI XE MÁY</span>
-          <strong>Cổng 16</strong>
+      <article class="letter">
+
+        <div class="letter-meta">
+          <span>A SPECIAL DAY</span>
+          <span>10—01—2027</span>
         </div>
 
-        <a
-          href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
-          target="_blank"
-          rel="noopener"
-        >
-          OPEN MAP ↗
-        </a>
-      </div>
+        <div class="letter-flower">⁕</div>
 
-      <div class="location-item">
-        <div>
-          <span class="detail-label">GỬI Ô TÔ</span>
-          <strong>Cổng 16</strong>
+        <p class="letter-intro">
+          PHƯƠNG NHI TRÂN TRỌNG
+        </p>
+
+        <h2>Kính Mời</h2>
+
+        <p class="guest-name" id="guestName">
+          bạn thân mến
+        </p>
+
+        <div class="letter-divider"></div>
+
+        <p class="letter-copy">
+          Đến tham dự lễ tốt nghiệp và cùng Nhi lưu giữ
+          khoảnh khắc đặc biệt này.
+        </p>
+
+        <p class="letter-english">
+          It wouldn't be the same without you.
+        </p>
+
+        <p class="letter-sign">
+          With love,<br>
+          <em>Wendy</em>
+        </p>
+
+        <div class="letter-foot">
+          <span>WITH GRATITUDE</span>
+          <span>✦</span>
+          <span>HCMC · 2027</span>
         </div>
 
-        <a
-          href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
-          target="_blank"
-          rel="noopener"
-        >
-          OPEN MAP ↗
-        </a>
+      </article>
+
+      <div class="page-actions">
+        <button class="text-button" data-go="page1" type="button">
+          ← QUAY LẠI
+        </button>
+
+        <button class="primary-button" data-go="page3" type="button">
+          XEM THÔNG TIN BUỔI LỄ →
+        </button>
       </div>
 
-      <div class="location-item">
-        <div>
-          <span class="detail-label">HẸN GẶP TẠI</span>
-          <strong>Nhà Hiệu Bộ / Hội trường</strong>
-        </div>
+    </section>
 
-        <a
-          href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36"
-          target="_blank"
-          rel="noopener"
-        >
-          OPEN MAP ↗
-        </a>
+
+    <!-- TRANG 3: THÔNG TIN BUỔI LỄ -->
+    <section class="page details-page" id="page3">
+
+      <div class="page-topline">
+        <span>03 / SAVE THE DATE</span>
+        <span>THE BIG DAY</span>
       </div>
 
-    </div>
+      <p class="kicker">LET'S CELEBRATE TOGETHER</p>
 
-    <p class="details-note">
-      Sự hiện diện của bạn là niềm vui rất lớn đối với Nhi.
-    </p>
-
-    <div class="page-actions">
-      <button class="text-button" data-go="page2">← THƯ MỜI</button>
-
-      <button class="primary-button" data-go="page4">
-        ▤ MỞ CUỐN SỔ · XEM ALBUM →
-      </button>
-    </div>
-
-  </section>
-
-
-  <!-- =================================
-       PAGE 4: ONE VERTICAL PHOTO
-       BÀ TỰ THÊM ẢNH page4.jpg
-  ================================== -->
-
-  <section class="page album-page" id="page4" aria-label="Album ảnh trang một">
-
-    <div class="page-topline">
-      <span>04 / PHOTO ALBUM</span>
-      <span>THE MEMORIES</span>
-    </div>
-
-    <p class="kicker">A FEW MOMENTS</p>
-
-    <h2 class="album-heading">
-      The little<br>
-      <em>things.</em>
-    </h2>
-
-    <p class="album-subtitle">
-      Một khoảnh khắc muốn lưu giữ.
-    </p>
-
-    <div class="photo-grid one-photo-page4">
-
-      <figure class="photo-slot">
-        <img src="assets/page4.jpg" alt="Khoảnh khắc đáng nhớ của Phương Nhi">
-        <figcaption>01 · A MEMORY</figcaption>
-      </figure>
-
-    </div>
-
-    <div class="page-actions">
-      <button class="text-button" data-go="page3">← QUAY LẠI</button>
-      <button class="primary-button" data-go="page5">LẬT TRANG →</button>
-    </div>
-
-  </section>
-
-
-  <!-- =================================
-       PAGE 5: THREE PHOTOS
-       BÀ TỰ THÊM 3 ẢNH
-  ================================== -->
-
-  <section class="page album-page album-page-five" id="page5" aria-label="Album ảnh trang hai">
-
-    <div class="page-topline">
-      <span>05 / PHOTO ALBUM</span>
-      <span>GRADUATION DAY</span>
-    </div>
-
-    <p class="kicker">THE DAY, THROUGH MY LENS</p>
-
-    <h2 class="album-heading">
-      A day to<br>
-      <em>remember.</em>
-    </h2>
-
-    <div class="photo-grid three-photos">
-
-      <figure class="photo-slot">
-        <img src="assets/graduation-01.webp" alt="Phương Nhi - The Ceremony">
-        <figcaption>01 · THE CEREMONY</figcaption>
-      </figure>
-
-      <figure class="photo-slot">
-        <img src="assets/graduation-02.webp" alt="Phương Nhi - The Moment">
-        <figcaption>02 · THE MOMENT</figcaption>
-      </figure>
-
-      <figure class="photo-slot">
-        <img src="assets/graduation-03.webp" alt="Phương Nhi - The Journey">
-        <figcaption>03 · THE JOURNEY</figcaption>
-      </figure>
-
-    </div>
-
-    <div class="page-actions">
-      <button class="text-button" data-go="page4">← QUAY LẠI</button>
-      <button class="primary-button" data-go="page6">LẬT TRANG →</button>
-    </div>
-
-  </section>
-
-
-  <!-- =================================
-       PAGE 6: ARTISTIC PHOTO COLLAGE
-       BÀ TỰ THÊM 6 ẢNH
-  ================================== -->
-
-  <section class="page album-page six-page" id="page6" aria-label="Album ảnh trang ba">
-
-    <div class="page-topline">
-      <span>06 / PHOTO ALBUM</span>
-      <span>MORE MEMORIES</span>
-    </div>
-
-    <p class="kicker">STILL MORE TO COME</p>
-
-    <h2 class="album-heading">
-      Collected<br>
-      <em>moments.</em>
-    </h2>
-
-    <div class="photo-grid artistic-collage">
-
-      <figure class="photo-slot portrait">
-        <img src="assets/page6-1.jpg" alt="Memory 01">
-      </figure>
-
-      <figure class="photo-slot landscape">
-        <img src="assets/page6-2.jpg" alt="Memory 02">
-      </figure>
-
-      <figure class="photo-slot landscape">
-        <img src="assets/page6-3.jpg" alt="Memory 03">
-      </figure>
-
-      <figure class="photo-slot portrait">
-        <img src="assets/page6-4.jpg" alt="Memory 04">
-      </figure>
-
-      <figure class="photo-slot portrait">
-        <img src="assets/page6-5.jpg" alt="Memory 05">
-      </figure>
-
-      <figure class="photo-slot landscape">
-        <img src="assets/page6-6.jpg" alt="Memory 06">
-      </figure>
-
-    </div>
-
-    <div class="page-actions">
-      <button class="text-button" data-go="page5">← QUAY LẠI</button>
-      <button class="primary-button" data-go="page7">
-        ĐẾN LỜI KẾT →
-      </button>
-    </div>
-
-  </section>
-
-
-  <!-- =================================
-       PAGE 7: CONTACT
-  ================================== -->
-
-  <section class="page contact-page" id="page7" aria-label="Liên hệ">
-
-    <div class="page-topline">
-      <span>07 / CONTACT</span>
-      <span>SEE YOU SOON</span>
-    </div>
-
-    <div class="contact-content">
-
-      <div class="contact-star">⁕</div>
-
-      <p class="kicker light-kicker">
-        THANK YOU FOR BEING HERE
-      </p>
-
-      <h2>
-        See you<br>
-        <em>there.</em>
+      <h2 class="details-heading">
+        Hẹn gặp<br>
+        <em>tại lễ tốt nghiệp.</em>
       </h2>
 
-      <p class="contact-note">
-        Nếu cần hỗ trợ hoặc liên hệ trong ngày diễn ra
-        buổi lễ, bạn có thể gọi cho:
+      <div class="date-panel">
+        <span>CHỦ NHẬT</span>
+        <strong>10</strong>
+        <span>THÁNG 01 · 2027</span>
+        <b>11:00 AM</b>
+      </div>
+
+      <div class="location-list">
+
+        <div class="location-item">
+          <div>
+            <span class="detail-label">ĐỊA ĐIỂM</span>
+            <strong>
+              Đại học Ngân hàng<br>
+              TP. Hồ Chí Minh
+            </strong>
+          </div>
+
+          <a
+            href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36"
+            target="_blank"
+            rel="noopener"
+          >
+            OPEN MAP ↗
+          </a>
+        </div>
+
+        <div class="location-item">
+          <div>
+            <span class="detail-label">GỬI XE MÁY</span>
+            <strong>Cổng 16</strong>
+          </div>
+
+          <a
+            href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
+            target="_blank"
+            rel="noopener"
+          >
+            OPEN MAP ↗
+          </a>
+        </div>
+
+        <div class="location-item">
+          <div>
+            <span class="detail-label">GỬI Ô TÔ</span>
+            <strong>Cổng 16</strong>
+          </div>
+
+          <a
+            href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
+            target="_blank"
+            rel="noopener"
+          >
+            OPEN MAP ↗
+          </a>
+        </div>
+
+      </div>
+
+      <p class="details-note">
+        Sự hiện diện của bạn là niềm vui rất lớn đối với Nhi.
+      </p>
+
+      <div class="page-actions">
+        <button class="text-button" data-go="page2" type="button">
+          ← THƯ MỜI
+        </button>
+
+        <button class="primary-button" data-go="page4" type="button">
+          ▤ MỞ CUỐN SỔ · XEM ALBUM →
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- TRANG 4: MỘT ẢNH -->
+    <section class="page album-page" id="page4">
+
+      <div class="page-topline">
+        <span>04 / PHOTO ALBUM</span>
+        <span>THE MEMORIES</span>
+      </div>
+
+      <p class="kicker">A FEW MOMENTS</p>
+
+      <h2 class="album-heading">
+        The little<br>
+        <em>things.</em>
+      </h2>
+
+      <p class="album-subtitle">
+        Một khoảnh khắc muốn lưu giữ.
+      </p>
+
+      <div class="photo-grid one-photo-page4">
+        <figure class="photo-slot">
+          <img src="assets/page4.jpg" alt="Khoảnh khắc đáng nhớ của Phương Nhi">
+          <figcaption>01 · A MEMORY</figcaption>
+        </figure>
+      </div>
+
+      <div class="page-actions">
+        <button class="text-button" data-go="page3" type="button">
+          ← QUAY LẠI
+        </button>
+
+        <button class="primary-button" data-go="page5" type="button">
+          LẬT TRANG →
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- TRANG 5: BA ẢNH -->
+    <section class="page album-page album-page-five" id="page5">
+
+      <div class="page-topline">
+        <span>05 / PHOTO ALBUM</span>
+        <span>GRADUATION DAY</span>
+      </div>
+
+      <p class="kicker">THE DAY, THROUGH MY LENS</p>
+
+      <h2 class="album-heading">
+        A day to<br>
+        <em>remember.</em>
+      </h2>
+
+      <div class="photo-grid three-photos">
+
+        <figure class="photo-slot">
+          <img src="assets/graduation-01.webp" alt="The ceremony">
+          <figcaption>01 · THE CEREMONY</figcaption>
+        </figure>
+
+        <figure class="photo-slot">
+          <img src="assets/graduation-02.webp" alt="The moment">
+          <figcaption>02 · THE MOMENT</figcaption>
+        </figure>
+
+        <figure class="photo-slot">
+          <img src="assets/graduation-03.webp" alt="The journey">
+          <figcaption>03 · THE JOURNEY</figcaption>
+        </figure>
+
+      </div>
+
+      <div class="page-actions">
+        <button class="text-button" data-go="page4" type="button">
+          ← QUAY LẠI
+        </button>
+
+        <button class="primary-button" data-go="page6" type="button">
+          LẬT TRANG →
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- TRANG 6: COLLAGE SÁU ẢNH -->
+    <section class="page album-page six-page" id="page6">
+
+      <div class="page-topline">
+        <span>06 / PHOTO ALBUM</span>
+        <span>MORE MEMORIES</span>
+      </div>
+
+      <p class="kicker">STILL MORE TO COME</p>
+
+      <h2 class="album-heading">
+        Collected<br>
+        <em>moments.</em>
+      </h2>
+
+      <div class="photo-grid artistic-collage">
+
+        <figure class="photo-slot portrait">
+          <img src="assets/page6-1.jpg" alt="Memory 01">
+          <figcaption>MEMORY 01</figcaption>
+        </figure>
+
+        <figure class="photo-slot landscape">
+          <img src="assets/page6-2.jpg" alt="Memory 02">
+          <figcaption>MEMORY 02</figcaption>
+        </figure>
+
+        <figure class="photo-slot landscape">
+          <img src="assets/page6-3.jpg" alt="Memory 03">
+          <figcaption>MEMORY 03</figcaption>
+        </figure>
+
+        <figure class="photo-slot portrait">
+          <img src="assets/page6-4.jpg" alt="Memory 04">
+          <figcaption>MEMORY 04</figcaption>
+        </figure>
+
+        <figure class="photo-slot portrait">
+          <img src="assets/page6-5.jpg" alt="Memory 05">
+          <figcaption>MEMORY 05</figcaption>
+        </figure>
+
+        <figure class="photo-slot landscape">
+          <img src="assets/page6-6.jpg" alt="Memory 06">
+          <figcaption>MEMORY 06</figcaption>
+        </figure>
+
+      </div>
+
+      <div class="page-actions">
+        <button class="text-button" data-go="page5" type="button">
+          ← QUAY LẠI
+        </button>
+
+        <button class="primary-button" data-go="page7" type="button">
+          TRANG CUỐI →
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- TRANG 7: LIÊN HỆ -->
+    <section class="page contact-page" id="page7">
+
+      <div class="page-topline">
+        <span>07 / UNTIL WE MEET</span>
+        <span>WITH LOVE</span>
+      </div>
+
+      <p class="kicker">
+        THANK YOU FOR BEING PART OF MY STORY
+      </p>
+
+      <h2 class="contact-heading">
+        See you<br>
+        <em>there!</em>
+      </h2>
+
+      <p class="contact-copy">
+        Cảm ơn bạn đã dành thời gian đến chung vui cùng Nhi
+        trong ngày đặc biệt này.
       </p>
 
       <div class="contact-list">
@@ -1728,203 +437,31 @@ button {
         <a href="tel:0797341918">
           <span>PHƯƠNG NHI</span>
           <strong>079 734 1918</strong>
-          <b>CALL ↗</b>
         </a>
 
         <a href="tel:0908813385">
           <span>NHUNG</span>
           <strong>090 881 3385</strong>
-          <b>CALL ↗</b>
         </a>
 
       </div>
 
-      <p class="contact-thanks">
-        Cảm ơn bạn đã trở thành một phần
-        trong ngày đặc biệt này.
-      </p>
-
       <p class="contact-sign">
-        WITH LOVE, WENDY · 2027
+        With love, <em>Wendy</em>
       </p>
 
-    </div>
-
-    <div class="page-actions">
-      <button class="text-button" data-go="page6">← ALBUM</button>
-
-      <button class="primary-button" data-go="page1">
-        VỀ TRANG ĐẦU ↑
-      </button>
-    </div>
-
-  </section>
-
-</main>
-
-
-<!-- =================================
-     JAVASCRIPT — ĐIỀU KHIỂN TRANG
-================================= -->
-
-<script>
-(() => {
-
-  const pageIds = [
-    'page1',
-    'page2',
-    'page3',
-    'page4',
-    'page5',
-    'page6',
-    'page7'
-  ];
-
-  const leftCurtain = document.getElementById('curtainLeft');
-  const rightCurtain = document.getElementById('curtainRight');
-
-  let isAnimating = false;
-
-  /* TÊN KHÁCH MỜI TỪ ĐƯỜNG LINK */
-
-  const guest = new URLSearchParams(window.location.search).get('to');
-
-  const guestName = document.getElementById('guestName');
-
-  if (guest && guest.trim()) {
-    guestName.textContent = guest.replace(/\+/g, ' ').trim();
-  }
-
-
-  /* HÀM CHUYỂN TRANG */
-
-  function showPage(id, theatrical = false) {
-
-    if (!pageIds.includes(id)) return;
-    if (isAnimating) return;
-
-    const current = document.querySelector('.page.active');
-    const next = document.getElementById(id);
-
-    if (!current || !next || current === next) return;
-
-    isAnimating = true;
-
-    /* MỞ THIỆP BẰNG RÈM */
-
-    if (theatrical) {
-
-      leftCurtain.classList.remove('leave-left');
-      rightCurtain.classList.remove('leave-right');
-
-      leftCurtain.classList.add('open-left');
-      rightCurtain.classList.add('open-right');
-
-      setTimeout(() => {
-
-        current.classList.remove('active');
-
-        next.classList.add('active');
-
-        window.scrollTo(0, 0);
-
-        leftCurtain.classList.add('leave-left');
-        rightCurtain.classList.add('leave-right');
-
-        setTimeout(() => {
-
-          leftCurtain.classList.remove('open-left', 'leave-left');
-          rightCurtain.classList.remove('open-right', 'leave-right');
-
-          isAnimating = false;
-
-        }, 1300);
-
-      }, 500);
-
-      return;
-    }
-
-
-    /* LẬT TRANG 3D */
-
-    const currentIndex = pageIds.indexOf(current.id);
-    const nextIndex = pageIds.indexOf(id);
-
-    const forward = nextIndex > currentIndex;
-
-    current.style.transformOrigin = forward
-      ? 'left center'
-      : 'right center';
-
-    next.style.transformOrigin = forward
-      ? 'right center'
-      : 'left center';
-
-    /* ĐƯA TRANG MỚI VÀO */
-
-    next.style.display = 'flex';
-    next.classList.add('active');
-
-    /* LẬT TRANG CŨ */
-
-    current.classList.add('flip-out');
-
-    setTimeout(() => {
-
-      current.classList.remove('active', 'flip-out');
-      current.style.display = '';
-
-      next.classList.remove('active');
-      next.classList.add('flip-in');
-
-      setTimeout(() => {
-
-        next.classList.remove('flip-in');
-        next.classList.add('active');
-
-        next.style.display = '';
-
-        current.style.transformOrigin = '';
-        next.style.transformOrigin = '';
-
-        window.scrollTo({
-          top: 0,
-          behavior: 'instant'
-        });
-
-        isAnimating = false;
-
-      }, 750);
-
-    }, 750);
-
-  }
-
-
-  /* NÚT MỞ THƯ */
-
-  document
-    .getElementById('openLetter')
-    .addEventListener('click', () => {
-      showPage('page2', true);
-    });
-
-
-  /* CÁC NÚT ĐIỀU HƯỚNG */
-
-  document
-    .querySelectorAll('[data-go]')
-    .forEach(button => {
-
-      button.addEventListener('click', () => {
-        showPage(button.dataset.go);
-      });
-
-    });
-
-})();
-</script>
-
+      <div class="page-actions">
+        <button class="text-button" data-go="page6" type="button">
+          ← ALBUM
+        </button>
+
+        <button class="primary-button" data-go="page1" type="button">
+          VỀ TRANG BÌA ↗
+        </button>
+      </div>
+
+    </section>
+
+  </main>
 </body>
 </html>
