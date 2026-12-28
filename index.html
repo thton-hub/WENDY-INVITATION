@@ -4,42 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8f1e7">
-
-  <title>Phương Nhi — Graduation Day</title>
+  <meta name="theme-color" content="#eee3d4">
   <meta name="description" content="Thư mời tham dự lễ tốt nghiệp của Phương Nhi.">
+  <title>Phương Nhi — Graduation Day</title>
 
-  <!-- FONT: PHONG CÁCH EDITORIAL GIỐNG THIÊN TOÀN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600;700&family=Italianno&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500;1,6..96,600&family=DM+Sans:wght@400;500;600;700&family=Italianno&display=swap" rel="stylesheet">
 
-  <!-- CSS -->
   <link rel="stylesheet" href="styles.css">
-
-  <!-- JAVASCRIPT -->
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
   <div class="paper-grain" aria-hidden="true"></div>
-
   <div class="curtain curtain-left" id="curtainLeft" aria-hidden="true"></div>
   <div class="curtain curtain-right" id="curtainRight" aria-hidden="true"></div>
 
-  <!-- NHẠC NỀN -->
-  <!-- Đặt file MP3 tại assets/graduation-song.mp3 -->
   <audio id="bgMusic" preload="none">
     <source src="assets/graduation-song.mp3" type="audio/mpeg">
   </audio>
 
   <main id="site">
 
-    <!-- =================================
-         TRANG 1: BÌA
-    ================================== -->
+    <!-- PAGE 1: COVER -->
     <section class="page active cover-page" id="page1">
 
       <div class="cover-head">
@@ -48,15 +38,10 @@
       </div>
 
       <div class="cover-layout">
-
         <div class="cover-words">
-
           <p class="kicker">A NEW CHAPTER BEGINS</p>
 
-          <h1>
-            GRADUATION<br>
-            <em>CEREMONY</em>
-          </h1>
+          <h1>GRADUATION<br><em>CEREMONY</em></h1>
 
           <div class="short-rule"></div>
 
@@ -74,18 +59,14 @@
           <p class="cover-caption">
             One chapter ends, another beautiful journey begins.
           </p>
-
         </div>
 
         <figure class="cover-photo">
-          <img
-            src="assets/phuong-nhi-graduation.jpeg"
-            alt="Phương Nhi trong lễ phục tốt nghiệp"
-            loading="eager"
-          >
+          <img src="assets/phuong-nhi-graduation.jpeg"
+               alt="Phương Nhi trong lễ phục tốt nghiệp"
+               loading="eager">
           <figcaption>THE GRADUATION DAY</figcaption>
         </figure>
-
       </div>
 
       <div class="cover-bottom">
@@ -93,38 +74,23 @@
         <span>PLEASE OPEN YOUR LETTER</span>
       </div>
 
-      <button
-        class="envelope-button"
-        id="openLetter"
-        type="button"
-        aria-label="Mở thư mời"
-      >
-
+      <button class="envelope-button" id="openLetter"
+              type="button" aria-label="Mở thư mời">
         <span class="envelope">
           <span class="env-back"></span>
-
           <span class="env-letter">
             <b>YOU'RE INVITED</b>
             <small>PHƯƠNG NHI</small>
           </span>
-
           <span class="env-front"></span>
           <span class="env-flap"></span>
           <span class="wax-seal">N</span>
         </span>
-
-        <span class="tap-label">
-          NHẤN VÀO LÁ THƯ ĐỂ MỞ
-        </span>
-
+        <span class="tap-label">NHẤN VÀO LÁ THƯ ĐỂ MỞ</span>
       </button>
-
     </section>
 
-
-    <!-- =================================
-         TRANG 2: THƯ MỜI
-    ================================== -->
+    <!-- PAGE 2: INVITATION -->
     <section class="page invitation-page" id="page2">
 
       <div class="page-topline">
@@ -133,7 +99,6 @@
       </div>
 
       <article class="letter">
-
         <div class="letter-meta">
           <span>A SPECIAL DAY</span>
           <span>10—01—2027</span>
@@ -141,15 +106,10 @@
 
         <div class="letter-flower">⁕</div>
 
-        <p class="letter-intro">
-          PHƯƠNG NHI TRÂN TRỌNG
-        </p>
-
+        <p class="letter-intro">PHƯƠNG NHI TRÂN TRỌNG</p>
         <h2>Kính Mời</h2>
 
-        <p class="guest-name" id="guestName">
-          bạn thân mến
-        </p>
+        <p class="guest-name" id="guestName">bạn thân mến</p>
 
         <div class="letter-divider"></div>
 
@@ -172,27 +132,15 @@
           <span>✦</span>
           <span>HCMC · 2027</span>
         </div>
-
       </article>
 
       <div class="page-actions">
-
-        <button class="text-button" data-go="page1" type="button">
-          ← QUAY LẠI
-        </button>
-
-        <button class="primary-button" data-go="page3" type="button">
-          XEM THÔNG TIN BUỔI LỄ →
-        </button>
-
+        <button class="text-button" data-go="page1" type="button">← QUAY LẠI</button>
+        <button class="primary-button" data-go="page3" type="button">XEM THÔNG TIN BUỔI LỄ →</button>
       </div>
-
     </section>
 
-
-    <!-- =================================
-         TRANG 3: THÔNG TIN BUỔI LỄ
-    ================================== -->
+    <!-- PAGE 3: DETAILS -->
     <section class="page details-page" id="page3">
 
       <div class="page-topline">
@@ -215,23 +163,13 @@
       </div>
 
       <div class="location-list">
-
         <div class="location-item">
           <div>
             <span class="detail-label">ĐỊA ĐIỂM</span>
-            <strong>
-              Đại học Ngân hàng<br>
-              TP. Hồ Chí Minh
-            </strong>
+            <strong>Đại học Ngân hàng<br>TP. Hồ Chí Minh</strong>
           </div>
-
-          <a
-            href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            OPEN MAP ↗
-          </a>
+          <a href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36"
+             target="_blank" rel="noopener noreferrer">OPEN MAP ↗</a>
         </div>
 
         <div class="location-item">
@@ -239,14 +177,8 @@
             <span class="detail-label">GỬI XE MÁY</span>
             <strong>Cổng 16</strong>
           </div>
-
-          <a
-            href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            OPEN MAP ↗
-          </a>
+          <a href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
+             target="_blank" rel="noopener noreferrer">OPEN MAP ↗</a>
         </div>
 
         <div class="location-item">
@@ -254,16 +186,9 @@
             <span class="detail-label">GỬI Ô TÔ</span>
             <strong>Cổng 17</strong>
           </div>
-
-          <a
-            href="https://maps.app.goo.gl/kxXd3FXNg1SvUbu38"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            OPEN MAP ↗
-          </a>
+          <a href="https://maps.app.goo.gl/kxXd3FXNg1SvUbu38"
+             target="_blank" rel="noopener noreferrer">OPEN MAP ↗</a>
         </div>
-
       </div>
 
       <p class="details-note">
@@ -271,23 +196,12 @@
       </p>
 
       <div class="page-actions">
-
-        <button class="text-button" data-go="page2" type="button">
-          ← THƯ MỜI
-        </button>
-
-        <button class="primary-button" data-go="page4" type="button">
-          ▤ MỞ CUỐN SỔ · XEM ALBUM →
-        </button>
-
+        <button class="text-button" data-go="page2" type="button">← THƯ MỜI</button>
+        <button class="primary-button" data-go="page4" type="button">▤ MỞ CUỐN SỔ · XEM ALBUM →</button>
       </div>
-
     </section>
 
-
-    <!-- =================================
-         TRANG 4: MỘT ẢNH
-    ================================== -->
+    <!-- PAGE 4: ONE PHOTO -->
     <section class="page album-page" id="page4">
 
       <div class="page-topline">
@@ -298,45 +212,27 @@
       <p class="kicker">A FEW MOMENTS</p>
 
       <h2 class="album-heading">
-        The little<br>
-        <em>things.</em>
+        The little<br><em>things.</em>
       </h2>
 
-      <p class="album-subtitle">
-        Một khoảnh khắc muốn lưu giữ.
-      </p>
+      <p class="album-subtitle">Một khoảnh khắc muốn lưu giữ.</p>
 
       <div class="photo-grid one-photo-page4">
-
         <figure class="photo-slot">
-          <img
-            src="assets/page4.jpg"
-            alt="Khoảnh khắc đáng nhớ của Phương Nhi"
-            loading="lazy"
-          >
+          <img src="assets/page4.jpg"
+               alt="Khoảnh khắc đáng nhớ của Phương Nhi"
+               loading="lazy">
           <figcaption>01 · A MEMORY</figcaption>
         </figure>
-
       </div>
 
       <div class="page-actions">
-
-        <button class="text-button" data-go="page3" type="button">
-          ← QUAY LẠI
-        </button>
-
-        <button class="primary-button" data-go="page5" type="button">
-          LẬT TRANG →
-        </button>
-
+        <button class="text-button" data-go="page3" type="button">← QUAY LẠI</button>
+        <button class="primary-button" data-go="page5" type="button">LẬT TRANG →</button>
       </div>
-
     </section>
 
-
-    <!-- =================================
-         TRANG 5: BA ẢNH
-    ================================== -->
+    <!-- PAGE 5: THREE PHOTOS -->
     <section class="page album-page album-page-five" id="page5">
 
       <div class="page-topline">
@@ -347,59 +243,33 @@
       <p class="kicker">THE DAY, THROUGH MY LENS</p>
 
       <h2 class="album-heading">
-        A day to<br>
-        <em>remember.</em>
+        A day to<br><em>remember.</em>
       </h2>
 
       <div class="photo-grid three-photos">
-
         <figure class="photo-slot">
-          <img
-            src="assets/graduation-01.webp"
-            alt="The ceremony"
-            loading="lazy"
-          >
+          <img src="assets/graduation-01.webp" alt="The ceremony" loading="lazy">
           <figcaption>01 · THE CEREMONY</figcaption>
         </figure>
 
         <figure class="photo-slot">
-          <img
-            src="assets/graduation-02.webp"
-            alt="The moment"
-            loading="lazy"
-          >
+          <img src="assets/graduation-02.webp" alt="The moment" loading="lazy">
           <figcaption>02 · THE MOMENT</figcaption>
         </figure>
 
         <figure class="photo-slot">
-          <img
-            src="assets/graduation-03.webp"
-            alt="The journey"
-            loading="lazy"
-          >
+          <img src="assets/graduation-03.webp" alt="The journey" loading="lazy">
           <figcaption>03 · THE JOURNEY</figcaption>
         </figure>
-
       </div>
 
       <div class="page-actions">
-
-        <button class="text-button" data-go="page4" type="button">
-          ← QUAY LẠI
-        </button>
-
-        <button class="primary-button" data-go="page6" type="button">
-          LẬT TRANG →
-        </button>
-
+        <button class="text-button" data-go="page4" type="button">← QUAY LẠI</button>
+        <button class="primary-button" data-go="page6" type="button">LẬT TRANG →</button>
       </div>
-
     </section>
 
-
-    <!-- =================================
-         TRANG 6: COLLAGE SÁU ẢNH
-    ================================== -->
+    <!-- PAGE 6: SIX PHOTOS -->
     <section class="page album-page six-page" id="page6">
 
       <div class="page-topline">
@@ -410,62 +280,43 @@
       <p class="kicker">STILL MORE TO COME</p>
 
       <h2 class="album-heading">
-        Collected<br>
-        <em>moments.</em>
+        Collected<br><em>moments.</em>
       </h2>
 
       <div class="photo-grid artistic-collage">
-
         <figure class="photo-slot portrait">
           <img src="assets/page6-1.jpg" alt="Memory 01" loading="lazy">
           <figcaption>MEMORY 01</figcaption>
         </figure>
-
         <figure class="photo-slot landscape">
           <img src="assets/page6-2.jpg" alt="Memory 02" loading="lazy">
           <figcaption>MEMORY 02</figcaption>
         </figure>
-
         <figure class="photo-slot landscape">
           <img src="assets/page6-3.jpg" alt="Memory 03" loading="lazy">
           <figcaption>MEMORY 03</figcaption>
         </figure>
-
         <figure class="photo-slot portrait">
           <img src="assets/page6-4.jpg" alt="Memory 04" loading="lazy">
           <figcaption>MEMORY 04</figcaption>
         </figure>
-
         <figure class="photo-slot portrait">
           <img src="assets/page6-5.jpg" alt="Memory 05" loading="lazy">
           <figcaption>MEMORY 05</figcaption>
         </figure>
-
         <figure class="photo-slot landscape">
           <img src="assets/page6-6.jpg" alt="Memory 06" loading="lazy">
           <figcaption>MEMORY 06</figcaption>
         </figure>
-
       </div>
 
       <div class="page-actions">
-
-        <button class="text-button" data-go="page5" type="button">
-          ← QUAY LẠI
-        </button>
-
-        <button class="primary-button" data-go="page7" type="button">
-          TRANG CUỐI →
-        </button>
-
+        <button class="text-button" data-go="page5" type="button">← QUAY LẠI</button>
+        <button class="primary-button" data-go="page7" type="button">TRANG CUỐI →</button>
       </div>
-
     </section>
 
-
-    <!-- =================================
-         TRANG 7: LIÊN HỆ
-    ================================== -->
+    <!-- PAGE 7: CONTACT -->
     <section class="page contact-page" id="page7">
 
       <div class="page-topline">
@@ -473,13 +324,10 @@
         <span>WITH LOVE</span>
       </div>
 
-      <p class="kicker">
-        THANK YOU FOR BEING PART OF MY STORY
-      </p>
+      <p class="kicker">THANK YOU FOR BEING PART OF MY STORY</p>
 
       <h2 class="contact-heading">
-        See you<br>
-        <em>there!</em>
+        See you<br><em>there!</em>
       </h2>
 
       <p class="contact-copy">
@@ -488,38 +336,24 @@
       </p>
 
       <div class="contact-list">
-
         <a href="tel:0797341918">
           <span>PHƯƠNG NHI</span>
           <strong>079 734 1918</strong>
         </a>
-
         <a href="tel:0908813385">
           <span>NHUNG</span>
           <strong>090 881 3385</strong>
         </a>
-
       </div>
 
-      <p class="contact-sign">
-        With love, <em>Wendy</em>
-      </p>
+      <p class="contact-sign">With love, <em>Wendy</em></p>
 
       <div class="page-actions">
-
-        <button class="text-button" data-go="page6" type="button">
-          ← ALBUM
-        </button>
-
-        <button class="primary-button" data-go="page1" type="button">
-          VỀ TRANG BÌA ↗
-        </button>
-
+        <button class="text-button" data-go="page6" type="button">← ALBUM</button>
+        <button class="primary-button" data-go="page1" type="button">VỀ TRANG BÌA ↗</button>
       </div>
-
     </section>
 
   </main>
-
 </body>
 </html>
