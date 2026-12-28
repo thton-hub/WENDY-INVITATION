@@ -21,9 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const guest = new URLSearchParams(window.location.search).get("to");
 
   if (guest && guest.trim() && guestName) {
-    guestName.textContent = guest
-      .replace(/\+/g, " ")
-      .trim();
+    guestName.textContent = guest.replace(/\+/g, " ").trim();
   }
 
   // =========================
@@ -34,11 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!music || musicStarted) return;
 
     musicStarted = true;
-
-    // Không lặp lại bài nhạc.
     music.loop = false;
-
-    // Phát từ đầu khi người dùng bấm mở thư.
     music.currentTime = 0;
 
     const playPromise = music.play();
@@ -74,7 +68,6 @@ document.addEventListener("DOMContentLoaded", () => {
       page.classList.remove("is-entering", "is-leaving");
     });
 
-    // Bảo đảm trang mới được hiển thị trước khi chạy animation.
     nextPage.classList.add("active");
 
     if (useCurtain) {
@@ -108,20 +101,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // =========================
   // OPEN ENVELOPE
+  // FIX: ALLOW REOPENING AFTER RETURNING TO COVER
   // =========================
 
   if (openButton) {
     openButton.addEventListener("click", () => {
-      if (isTransitioning || openButton.classList.contains("opened")) {
-        return;
+      if (isTransitioning) return;
+
+      // Giữ trạng thái phong bì đã mở.
+      // Không chặn thao tác bấm lần tiếp theo.
+      if (!openButton.classList.contains("opened")) {
+        openButton.classList.add("opened");
       }
 
-      openButton.classList.add("opened");
-
-      // Nhạc được bắt đầu ngay trong thao tác bấm của người dùng.
+      // Nhạc chỉ bắt đầu một lần, không tự phát lại từ đầu.
       startMusic();
 
-      // Chờ phong bì mở rồi chuyển sang thư.
+      // Cho phép quay lại trang thư bất cứ lúc nào.
       window.setTimeout(() => {
         showPage("page2", true);
       }, 350);
