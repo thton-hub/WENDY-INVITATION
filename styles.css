@@ -1,33 +1,30 @@
 
 /* =========================================
    PHUONG NHI — GRADUATION INVITATION
-   Responsive Editorial Design
+   Elegant Editorial · Responsive
 ========================================= */
 
 :root {
-  --cream: #f8f1e7;
-  --paper: #fffdf8;
-  --wine: #81394d;
-  --wine2: #a45c6c;
-  --pink: #d9aab0;
-  --ink: #243653;
-  --muted: #887d72;
-  --gold: #cbb89c;
+  --cream: #eee3d4;
+  --paper: #faf4e9;
+  --wine: #702c40;
+  --wine2: #873e52;
+  --pink: #cb9ca5;
+  --ink: #19283d;
+  --muted: #66594f;
+  --gold: #b49a75;
 
-  --font-title: "Bodoni Moda", serif;
+  --font-title: "Bodoni Moda", Georgia, serif;
   --font-body: "DM Sans", sans-serif;
   --font-signature: "Italianno", cursive;
 
-  --cover-title-size: clamp(42px, 6vw, 82px);
-  --heading-size: clamp(58px, 8vw, 110px);
-  --body-size: clamp(13px, 1.1vw, 15px);
-  --signature-size: clamp(38px, 5vw, 55px);
-
-  --page-padding: clamp(22px, 7vw, 85px);
+  --page-padding: clamp(22px, 6vw, 80px);
   --page-duration: 650ms;
 }
 
-/* RESET */
+/* =========================================
+   RESET
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -49,7 +46,8 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: var(--body-size);
+  font-size: 14px;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -86,14 +84,16 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* BACKGROUND */
+/* =========================================
+   BACKGROUND
+========================================= */
 
 .paper-grain {
   position: fixed;
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  opacity: .12;
+  opacity: .15;
   background-image: url("assets/floral-background.png");
   background-size: cover;
   background-position: center;
@@ -122,8 +122,8 @@ a:focus-visible {
 
   background:
     linear-gradient(
-      rgba(248, 241, 231, .90),
-      rgba(248, 241, 231, .90)
+      rgba(239, 228, 212, .91),
+      rgba(239, 228, 212, .91)
     ),
     url("assets/floral-background.png") center / cover;
 
@@ -183,6 +183,10 @@ a:focus-visible {
   }
 }
 
+/* =========================================
+   COMMON ELEMENTS
+========================================= */
+
 .page-topline,
 .cover-head,
 .cover-bottom {
@@ -195,6 +199,7 @@ a:focus-visible {
   color: var(--muted);
   font-family: var(--font-body);
   font-size: 9px;
+  font-weight: 600;
   letter-spacing: 2px;
 }
 
@@ -202,12 +207,12 @@ a:focus-visible {
   width: 100%;
   padding-bottom: 16px;
   margin-bottom: clamp(25px, 4vw, 42px);
-  border-bottom: 1px solid rgba(129, 57, 77, .22);
+  border-bottom: 1px solid rgba(112, 44, 64, .25);
 }
 
 .kicker {
   margin: 0 0 16px;
-  color: var(--wine2);
+  color: var(--wine);
   font-family: var(--font-body);
   font-size: 10px;
   font-weight: 700;
@@ -235,7 +240,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   align-items: center;
-  gap: clamp(20px, 5vw, 65px);
+  gap: clamp(25px, 5vw, 65px);
 
   width: 100%;
   margin: 55px auto 85px;
@@ -249,7 +254,7 @@ a:focus-visible {
   margin: 0;
   color: var(--wine);
   font-family: var(--font-title);
-  font-size: var(--cover-title-size);
+  font-size: clamp(48px, 6.5vw, 84px);
   font-weight: 500;
   line-height: .98;
   letter-spacing: -.045em;
@@ -272,16 +277,18 @@ a:focus-visible {
   margin: 0 0 12px;
   color: var(--wine);
   font-family: var(--font-title);
-  font-size: clamp(16px, 2vw, 22px);
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 500;
   letter-spacing: 3px;
 }
 
 .school-cover {
   margin: 0;
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 10px;
   line-height: 1.9;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
 }
 
 .cover-date {
@@ -301,7 +308,7 @@ a:focus-visible {
   max-width: 320px;
   color: var(--muted);
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
   line-height: 1.7;
 }
@@ -309,18 +316,18 @@ a:focus-visible {
 .cover-photo {
   position: relative;
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   min-width: 0;
   margin: 0 auto;
   padding: 12px;
   background: var(--paper);
-  box-shadow: 0 18px 55px rgba(65, 43, 40, .14);
+  box-shadow: 0 18px 55px rgba(65, 43, 40, .16);
   transform: rotate(2deg);
 }
 
 .cover-photo img {
   width: 100%;
-  height: clamp(260px, 55vh, 530px);
+  height: clamp(280px, 55vh, 540px);
   object-fit: cover;
   object-position: center;
 }
@@ -442,13 +449,16 @@ a:focus-visible {
 .tap-label {
   color: var(--wine);
   font-size: 8px;
+  font-weight: 700;
   letter-spacing: 2px;
   white-space: nowrap;
   animation: softPulse 2s infinite;
 }
 
 @keyframes softPulse {
-  50% { opacity: .45; }
+  50% {
+    opacity: .45;
+  }
 }
 
 .envelope-button.opened .env-flap {
@@ -459,7 +469,9 @@ a:focus-visible {
   transform: translateY(-42px);
 }
 
-/* CURTAINS */
+/* =========================================
+   CURTAINS
+========================================= */
 
 .curtain {
   position: fixed;
@@ -499,11 +511,11 @@ a:focus-visible {
 .letter {
   width: min(100%, 680px);
   min-height: 570px;
-  padding: clamp(25px, 5vw, 55px);
+  padding: clamp(30px, 5vw, 58px);
 
-  background: rgba(255, 253, 248, .9);
-  border: 1px solid rgba(203, 184, 156, .7);
-  box-shadow: 0 15px 50px rgba(65, 43, 40, .08);
+  background: rgba(250, 244, 234, .96);
+  border: 1px solid rgba(180, 154, 117, .8);
+  box-shadow: 0 15px 50px rgba(65, 43, 40, .09);
   text-align: center;
 }
 
@@ -515,6 +527,7 @@ a:focus-visible {
   gap: 10px;
   color: var(--muted);
   font-size: 8px;
+  font-weight: 600;
   letter-spacing: 2px;
 }
 
@@ -536,7 +549,7 @@ a:focus-visible {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-title);
-  font-size: clamp(38px, 6vw, 58px);
+  font-size: clamp(40px, 6vw, 60px);
   font-weight: 400;
   line-height: 1.2;
 }
@@ -545,8 +558,9 @@ a:focus-visible {
   margin: 14px 0 24px;
   color: var(--wine);
   font-family: var(--font-title);
-  font-size: clamp(34px, 5vw, 48px);
+  font-size: clamp(35px, 5vw, 49px);
   font-style: italic;
+  font-weight: 500;
 }
 
 .letter-divider {
@@ -560,7 +574,7 @@ a:focus-visible {
   max-width: 440px;
   margin: 0 auto;
   color: var(--ink);
-  font-size: var(--body-size);
+  font-size: 14px;
   line-height: 2;
 }
 
@@ -568,7 +582,7 @@ a:focus-visible {
   margin: 15px 0 22px;
   color: var(--muted);
   font-family: var(--font-title);
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
 }
 
@@ -583,7 +597,7 @@ a:focus-visible {
 .contact-sign em {
   color: var(--wine);
   font-family: var(--font-signature);
-  font-size: var(--signature-size);
+  font-size: clamp(40px, 5vw, 56px);
   font-style: normal;
 }
 
@@ -605,7 +619,7 @@ a:focus-visible {
   margin: 0 0 26px;
   color: var(--ink);
   font-family: var(--font-title);
-  font-size: clamp(58px, 8vw, 105px);
+  font-size: clamp(60px, 8vw, 106px);
   font-weight: 400;
   line-height: .95;
   letter-spacing: -.045em;
@@ -631,9 +645,10 @@ a:focus-visible {
   width: 100%;
   max-width: 720px;
   margin: 0 0 22px;
-  padding: clamp(18px, 3vw, 28px);
+  padding: clamp(20px, 3vw, 30px);
 
   border: 1px solid var(--gold);
+  background: rgba(250, 244, 234, .45);
   color: var(--wine);
   text-align: left;
 }
@@ -647,7 +662,7 @@ a:focus-visible {
   grid-column: 2;
   grid-row: 1 / 4;
   font-family: var(--font-title);
-  font-size: clamp(60px, 8vw, 90px);
+  font-size: clamp(65px, 8vw, 92px);
   font-weight: 500;
   line-height: 1;
 }
@@ -666,7 +681,9 @@ a:focus-visible {
 }
 
 .date-panel span {
+  color: var(--wine);
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
@@ -683,12 +700,13 @@ a:focus-visible {
   gap: 15px;
 
   padding: 17px 0;
-  border-bottom: 1px solid rgba(203, 184, 156, .7);
+  border-bottom: 1px solid rgba(180, 154, 117, .65);
 }
 
 .detail-label {
   color: var(--wine2);
   font-size: 8px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
@@ -697,7 +715,7 @@ a:focus-visible {
   margin-top: 5px;
   color: var(--ink);
   font-family: var(--font-title);
-  font-size: clamp(16px, 2vw, 22px);
+  font-size: clamp(17px, 2vw, 23px);
   font-weight: 600;
   line-height: 1.45;
 }
@@ -722,6 +740,7 @@ a:focus-visible {
   font-family: var(--font-title);
   font-size: 15px;
   font-style: italic;
+  line-height: 1.7;
 }
 
 /* =========================================
@@ -736,9 +755,9 @@ a:focus-visible {
   margin: 0 0 12px;
   color: var(--ink);
   font-family: var(--font-title);
-  font-size: clamp(64px, 10vw, 118px);
+  font-size: clamp(64px, 9vw, 116px);
   font-weight: 500;
-  line-height: .88;
+  line-height: .9;
   letter-spacing: -.055em;
 }
 
@@ -761,8 +780,8 @@ a:focus-visible {
 
 .photo-grid {
   display: grid;
-  gap: clamp(10px, 2vw, 20px);
-  width: min(100%, 850px);
+  gap: clamp(12px, 2vw, 22px);
+  width: min(100%, 900px);
   margin: 15px auto 30px;
 }
 
@@ -771,7 +790,7 @@ a:focus-visible {
   margin: 0;
   padding: 9px;
   background: var(--paper);
-  box-shadow: 0 8px 28px rgba(65, 43, 40, .09);
+  box-shadow: 0 9px 28px rgba(65, 43, 40, .12);
 }
 
 .photo-slot img {
@@ -786,8 +805,11 @@ a:focus-visible {
   padding: 9px 3px 2px;
   color: var(--muted);
   font-size: 8px;
+  font-weight: 600;
   letter-spacing: 2px;
 }
+
+/* Một ảnh */
 
 .one-photo-page4 {
   grid-template-columns: minmax(0, 420px);
@@ -798,18 +820,26 @@ a:focus-visible {
   height: clamp(250px, 48vh, 460px);
 }
 
+/* Ba ảnh */
+
 .three-photos {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  width: min(100%, 1000px);
+  margin: 20px auto 30px;
 }
 
 .three-photos .photo-slot:nth-child(2) {
-  transform: translateY(20px);
+  transform: translateY(22px);
 }
 
 .three-photos img {
-  height: clamp(180px, 35vh, 330px);
+  height: clamp(190px, 28vw, 340px);
+  object-fit: cover;
 }
+
+/* Collage */
 
 .artistic-collage {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -838,7 +868,7 @@ a:focus-visible {
   margin: 0 0 25px;
   color: var(--ink);
   font-family: var(--font-title);
-  font-size: clamp(65px, 10vw, 110px);
+  font-size: clamp(65px, 10vw, 112px);
   font-weight: 400;
   line-height: .95;
 }
@@ -870,7 +900,7 @@ a:focus-visible {
 
   min-height: 52px;
   padding: 17px 0;
-  border-bottom: 1px solid rgba(203, 184, 156, .65);
+  border-bottom: 1px solid rgba(180, 154, 117, .65);
 
   color: var(--ink);
   text-decoration: none;
@@ -879,11 +909,14 @@ a:focus-visible {
 .contact-list span {
   color: var(--wine2);
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 .contact-list strong {
+  color: var(--ink);
   font-size: 13px;
+  font-weight: 700;
   letter-spacing: 1px;
 }
 
@@ -914,9 +947,13 @@ a:focus-visible {
   border: 0;
   font-family: var(--font-body);
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 1.5px;
-  transition: background .25s ease, color .25s ease,
-              transform .25s ease, opacity .25s ease;
+  transition:
+    background .25s ease,
+    color .25s ease,
+    transform .25s ease,
+    opacity .25s ease;
 }
 
 .text-button {
@@ -952,7 +989,6 @@ button:disabled {
 @media (min-width: 701px) and (max-width: 1024px) {
   :root {
     --page-padding: 5%;
-    --cover-title-size: clamp(42px, 6vw, 68px);
   }
 
   .cover-layout {
@@ -979,12 +1015,15 @@ button:disabled {
 @media (max-width: 700px) {
   :root {
     --page-padding: 22px;
-    --cover-title-size: clamp(34px, 8vw, 52px);
-    --heading-size: clamp(42px, 10vw, 60px);
-    --body-size: 13px;
+  }
+
+  body {
+    font-size: 12px;
   }
 
   .page {
+    min-height: 100vh;
+    min-height: 100svh;
     padding: 25px var(--page-padding);
     padding-bottom: max(25px, env(safe-area-inset-bottom));
     background-attachment: scroll;
@@ -993,85 +1032,174 @@ button:disabled {
   .page-topline {
     margin-bottom: 25px;
     font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .kicker {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  /* COVER */
+
+  .cover-page {
+    justify-content: center;
+    padding-top: 55px;
+    padding-bottom: 25px;
   }
 
   .cover-head {
     top: 25px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
   }
 
   .cover-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    align-items: center;
     gap: 12px;
-    margin: 55px auto 95px;
+    margin: 45px auto 100px;
+  }
+
+  .cover-words {
+    text-align: left;
   }
 
   .cover-words h1 {
-    font-size: clamp(32px, 8vw, 49px);
+    font-size: clamp(25px, 6.5vw, 39px);
+    line-height: 1.02;
+    letter-spacing: -.05em;
   }
 
   .cover-words .kicker {
-    font-size: 8px;
-    letter-spacing: 1.5px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    line-height: 1.6;
+  }
+
+  .short-rule {
+    width: 45px;
+    margin: 16px 0;
   }
 
   .name-cover {
-    font-size: 15px;
-    letter-spacing: 2px;
+    font-size: clamp(13px, 3.5vw, 17px);
+    letter-spacing: 1.3px;
   }
 
   .school-cover {
-    font-size: 8px;
-    letter-spacing: 1px;
+    font-size: 7px;
+    line-height: 1.8;
+    letter-spacing: .7px;
   }
 
   .cover-date {
-    font-size: 9px;
-    letter-spacing: 1px;
+    margin: 16px 0 8px;
+    font-size: 8px;
+    letter-spacing: .7px;
   }
 
   .cover-caption {
-    font-size: 11px;
+    font-size: 10px;
+    line-height: 1.55;
   }
 
   .cover-photo {
-    padding: 7px;
+    width: 100%;
+    max-width: none;
+    padding: 6px;
+    transform: rotate(1.5deg);
   }
 
   .cover-photo img {
-    height: clamp(210px, 36vh, 350px);
+    height: clamp(220px, 38vh, 350px);
+    object-fit: cover;
   }
 
   .cover-photo figcaption {
-    font-size: 7px;
-    letter-spacing: 1px;
+    padding: 8px 0 2px;
+    font-size: 6px;
+    letter-spacing: .8px;
   }
 
   .cover-bottom {
-    bottom: 22px;
-    font-size: 7px;
-    letter-spacing: 1px;
+    bottom: 17px;
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  .envelope-button {
+    bottom: 48px;
+  }
+
+  /* LETTER */
+
+  .invitation-page {
+    justify-content: center;
   }
 
   .letter {
     min-height: 0;
-    padding: 25px 20px;
+    padding: 27px 20px;
+  }
+
+  .letter-meta,
+  .letter-foot {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .letter-flower {
+    margin: 18px 0 8px;
+    font-size: 29px;
   }
 
   .letter-intro {
-    font-size: 13px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
   }
 
   .letter h2 {
-    font-size: 40px;
+    font-size: clamp(31px, 8vw, 40px);
   }
 
   .guest-name {
-    font-size: 36px;
+    font-size: clamp(29px, 7vw, 36px);
+  }
+
+  .letter-divider {
+    margin-bottom: 20px;
+  }
+
+  .letter-copy {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .letter-english {
+    font-size: 12px;
+  }
+
+  .letter-sign {
+    font-size: 11px;
+  }
+
+  /* DETAILS */
+
+  .details-page {
+    justify-content: center;
   }
 
   .details-heading {
-    font-size: clamp(52px, 11vw, 76px);
-    letter-spacing: -2px;
+    font-size: clamp(42px, 10vw, 65px);
+    line-height: .98;
+    letter-spacing: -.045em;
+    text-align: center;
+  }
+
+  .details-page > .kicker {
+    text-align: center;
   }
 
   .date-panel {
@@ -1079,38 +1207,99 @@ button:disabled {
   }
 
   .date-panel strong {
-    font-size: 65px;
+    font-size: 57px;
+  }
+
+  .date-panel span {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+
+  .date-panel b {
+    font-size: 15px;
   }
 
   .location-item {
     gap: 8px;
+    padding: 14px 0;
   }
 
   .location-item strong {
-    font-size: 16px;
+    font-size: 14px;
+  }
+
+  .detail-label {
+    font-size: 7px;
+    letter-spacing: 1.3px;
   }
 
   .location-item a {
+    min-height: 40px;
     font-size: 8px;
+    letter-spacing: .7px;
+  }
+
+  .details-note {
+    font-size: 12px;
+  }
+
+  /* ALBUM */
+
+  .album-page {
+    justify-content: flex-start;
+    padding: 25px 5%;
   }
 
   .album-heading {
-    font-size: clamp(58px, 12vw, 82px);
-    letter-spacing: -2px;
+    font-size: clamp(48px, 11vw, 76px);
+    line-height: .95;
+    margin-bottom: 12px;
   }
 
+  .album-subtitle {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .photo-slot {
+    padding: 7px;
+  }
+
+  .photo-slot figcaption {
+    padding: 8px 3px 3px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* 3 ảnh: một ảnh lớn, hai ảnh nhỏ */
+
   .three-photos {
-    grid-template-columns: 1fr;
-    max-width: 430px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 15px auto 25px;
+  }
+
+  .three-photos .photo-slot:first-child {
+    grid-column: 1 / -1;
   }
 
   .three-photos .photo-slot:nth-child(2) {
     transform: none;
   }
 
-  .three-photos img {
-    height: clamp(180px, 28vh, 260px);
+  .three-photos .photo-slot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
   }
+
+  .three-photos .photo-slot:first-child img {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* COLLAGE */
 
   .artistic-collage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1127,17 +1316,49 @@ button:disabled {
     min-height: 110px;
   }
 
-  .contact-heading {
-    font-size: clamp(65px, 13vw, 85px);
+  /* CONTACT */
+
+  .contact-page {
+    justify-content: center;
   }
+
+  .contact-heading {
+    font-size: clamp(49px, 11vw, 75px);
+  }
+
+  .contact-copy {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .contact-list {
+    margin: 20px 0;
+  }
+
+  .contact-list span {
+    font-size: 8px;
+  }
+
+  .contact-list strong {
+    font-size: 11px;
+  }
+
+  .contact-sign {
+    font-size: 11px;
+  }
+
+  /* NAVIGATION */
 
   .page-actions {
     gap: 8px;
+    padding-top: 20px;
   }
 
   .text-button,
   .primary-button {
+    min-height: 42px;
     font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .primary-button {
@@ -1155,58 +1376,98 @@ button:disabled {
   }
 
   .cover-layout {
-    grid-template-columns: 1fr;
-    margin-top: 60px;
-    margin-bottom: 100px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 8px;
+    margin-top: 45px;
+    margin-bottom: 95px;
   }
 
-  .cover-words {
-    text-align: center;
-  }
-
-  .short-rule {
-    margin: 15px auto;
-  }
-
-  .cover-photo {
-    width: min(65%, 230px);
+  .cover-words h1 {
+    font-size: clamp(23px, 6.5vw, 27px);
+    letter-spacing: -.055em;
   }
 
   .cover-photo img {
-    height: 190px;
+    height: clamp(205px, 34vh, 270px);
   }
 
   .cover-caption {
-    margin-inline: auto;
+    font-size: 9px;
   }
 
-  .envelope-button {
-    bottom: 52px;
-  }
-
-  .letter-intro {
-    font-size: 12px;
-    letter-spacing: 1.5px;
+  .letter {
+    padding: 23px 16px;
   }
 
   .letter h2 {
-    font-size: 36px;
+    font-size: 31px;
   }
 
   .guest-name {
-    font-size: 33px;
+    font-size: 29px;
+  }
+
+  .details-heading {
+    font-size: 39px;
+  }
+
+  .album-heading {
+    font-size: 44px;
+  }
+
+  .contact-heading {
+    font-size: 47px;
   }
 
   .page-actions {
-    align-items: stretch;
+    align-items: center;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media (max-width: 340px) {
+  :root {
+    --page-padding: 14px;
   }
 
-  .page-actions button {
-    flex: 1;
+  .cover-words h1 {
+    font-size: 22px;
   }
 
-  .contact-list a {
-    font-size: 12px;
+  .cover-photo img {
+    height: 195px;
+  }
+
+  .cover-head {
+    font-size: 6px;
+  }
+
+  .cover-date {
+    font-size: 7px;
+  }
+
+  .date-panel {
+    padding: 14px;
+  }
+
+  .date-panel strong {
+    font-size: 48px;
+  }
+
+  .three-photos {
+    gap: 8px;
+  }
+
+  .three-photos .photo-slot {
+    padding: 5px;
+  }
+
+  .three-photos .photo-slot figcaption {
+    font-size: 6px;
+    letter-spacing: .6px;
   }
 }
 
@@ -1240,6 +1501,10 @@ button:disabled {
   .page-actions {
     padding-top: 12px;
   }
+
+  .envelope-button {
+    bottom: 18px;
+  }
 }
 
 /* =========================================
@@ -1253,716 +1518,5 @@ button:disabled {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
-  }
-}
-
-/* =========================================
-   VISUAL UPGRADE — WARMER & BOLDER
-========================================= */
-
-:root {
-  /* Nền kem trầm, giảm cảm giác trắng sáng */
-  --cream: #eee3d4;
-  --paper: #f8f0e4;
-
-  /* Chữ đậm và có chiều sâu hơn */
-  --ink: #19283d;
-  --wine: #702c40;
-  --wine2: #873e52;
-  --muted: #66594f;
-  --gold: #b49a75;
-  --pink: #cb9ca5;
-}
-
-/* Tăng độ rõ của chữ toàn website */
-body {
-  color: var(--ink);
-  font-weight: 500;
-  -webkit-font-smoothing: auto;
-}
-
-/* Nền các trang */
-.page {
-  background:
-    linear-gradient(
-      rgba(239, 228, 212, .91),
-      rgba(239, 228, 212, .91)
-    ),
-    url("assets/floral-background.png") center / cover;
-}
-
-/* Nền vân giấy */
-.paper-grain {
-  opacity: .19;
-}
-
-/* Chữ nhỏ trên đầu trang */
-.page-topline,
-.cover-head,
-.cover-bottom {
-  color: #66564c;
-  font-weight: 700;
-}
-
-/* Kicker */
-.kicker {
-  color: var(--wine);
-  font-weight: 800;
-}
-
-/* Tiêu đề bìa */
-.cover-words h1 {
-  font-weight: 600;
-  text-shadow: 0 1px 1px rgba(60, 35, 35, .08);
-}
-
-.cover-words h1 em {
-  color: #1b2b42;
-  font-weight: 500;
-}
-
-.name-cover {
-  font-weight: 700;
-}
-
-.school-cover {
-  color: #3d3b39;
-  font-weight: 700;
-}
-
-.cover-caption {
-  color: #65564e;
-  font-weight: 600;
-}
-
-.cover-photo figcaption {
-  color: #66564c;
-  font-weight: 700;
-}
-
-/* Thư mời */
-.letter {
-  background: rgba(250, 244, 234, .96);
-  border-color: rgba(180, 154, 117, .85);
-}
-
-.letter-meta,
-.letter-foot {
-  color: #65564c;
-  font-weight: 700;
-}
-
-.letter-intro {
-  color: #702c40;
-  font-weight: 800;
-  letter-spacing: 2.2px;
-}
-
-.letter h2 {
-  color: #19283d;
-  font-weight: 600;
-}
-
-.guest-name {
-  color: #702c40;
-  font-weight: 600;
-}
-
-.letter-copy {
-  color: #26344a;
-  font-weight: 600;
-}
-
-.letter-english {
-  color: #65564c;
-  font-weight: 600;
-}
-
-.letter-sign {
-  color: #65564c;
-  font-weight: 600;
-}
-
-/* Trang thông tin */
-.details-heading {
-  color: #19283d;
-  font-weight: 600;
-}
-
-.details-heading em {
-  color: #873e52;
-  font-weight: 500;
-}
-
-.date-panel {
-  background: rgba(250, 244, 234, .55);
-  border-color: #b49a75;
-}
-
-.date-panel span {
-  color: #702c40;
-  font-weight: 800;
-}
-
-.date-panel b {
-  font-weight: 700;
-}
-
-.location-item strong {
-  color: #19283d;
-  font-weight: 700;
-}
-
-.detail-label {
-  color: #702c40;
-  font-weight: 800;
-}
-
-.location-item a {
-  color: #702c40;
-  font-weight: 800;
-}
-
-.details-note {
-  color: #65564c;
-  font-weight: 600;
-}
-
-/* Album */
-.album-heading {
-  color: #19283d;
-  font-weight: 600;
-}
-
-.album-heading em {
-  color: #702c40;
-  font-weight: 600;
-}
-
-.album-subtitle {
-  color: #65564c;
-  font-weight: 600;
-}
-
-.photo-slot {
-  background: #faf4e9;
-  box-shadow: 0 10px 30px rgba(54, 35, 30, .15);
-}
-
-.photo-slot figcaption {
-  color: #625247;
-  font-weight: 700;
-}
-
-/* Liên hệ */
-.contact-heading {
-  color: #19283d;
-  font-weight: 600;
-}
-
-.contact-heading em {
-  color: #702c40;
-  font-weight: 600;
-}
-
-.contact-copy {
-  color: #62564e;
-  font-weight: 600;
-}
-
-.contact-list span {
-  color: #702c40;
-  font-weight: 800;
-}
-
-.contact-list strong {
-  color: #19283d;
-  font-weight: 800;
-}
-
-.contact-sign {
-  color: #65564c;
-  font-weight: 600;
-}
-
-/* Nút điều hướng */
-.text-button {
-  color: #62564e;
-  font-weight: 800;
-}
-
-.primary-button {
-  background: #702c40;
-  color: #fffaf2;
-  font-weight: 800;
-}
-
-.primary-button:hover {
-  background: #19283d;
-}
-
-/* Phong bì */
-.tap-label {
-  color: #702c40;
-  font-weight: 800;
-}
-
-/* Trên điện thoại: tăng độ dễ đọc */
-@media (max-width: 700px) {
-  body {
-    font-weight: 500;
-  }
-
-  .page-topline,
-  .cover-head,
-  .cover-bottom {
-    font-weight: 800;
-  }
-
-  .letter-copy,
-  .contact-copy {
-    font-weight: 600;
-  }
-
-  .location-item strong,
-  .contact-list strong {
-    font-weight: 800;
-  }
-
-  .text-button,
-  .primary-button {
-    font-weight: 800;
-  }
-}
-
-/* =========================================
-   MOBILE COVER — GIỮ BỐ CỤC EDITORIAL
-========================================= */
-
-@media (max-width: 700px) {
-  .cover-page {
-    justify-content: center;
-    min-height: 100svh;
-    padding-top: 55px;
-    padding-bottom: 25px;
-  }
-
-  .cover-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin: 45px auto 100px;
-  }
-
-  .cover-words {
-    min-width: 0;
-    text-align: left;
-  }
-
-  .cover-words h1 {
-    font-size: clamp(25px, 7.3vw, 39px);
-    line-height: .98;
-    letter-spacing: -.055em;
-    overflow-wrap: normal;
-  }
-
-  .cover-words .kicker {
-    font-size: 7px;
-    letter-spacing: 1.2px;
-    line-height: 1.6;
-  }
-
-  .name-cover {
-    font-size: clamp(13px, 3.5vw, 17px);
-    letter-spacing: 1.5px;
-  }
-
-  .school-cover {
-    font-size: 8px;
-    line-height: 1.8;
-    letter-spacing: .8px;
-  }
-
-  .cover-date {
-    font-size: 8px;
-    line-height: 1.8;
-    letter-spacing: .7px;
-  }
-
-  .cover-caption {
-    font-size: 10px;
-    line-height: 1.6;
-  }
-
-  .short-rule {
-    width: 45px;
-    margin: 17px 0;
-  }
-
-  .cover-photo {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    padding: 6px;
-    transform: rotate(1.5deg);
-  }
-
-  .cover-photo img {
-    width: 100%;
-    height: clamp(230px, 39vh, 350px);
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .cover-photo figcaption {
-    padding: 8px 0 2px;
-    font-size: 6px;
-    letter-spacing: 1px;
-  }
-
-  .envelope-button {
-    bottom: 48px;
-  }
-
-  .cover-bottom {
-    bottom: 17px;
-    font-size: 6px;
-    letter-spacing: .8px;
-  }
-}
-
-/* Điện thoại nhỏ */
-@media (max-width: 390px) {
-  .cover-layout {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    gap: 8px;
-    margin-top: 45px;
-    margin-bottom: 95px;
-  }
-
-  /* Giữ chữ bên trái, không xếp ảnh xuống dưới */
-  .cover-words {
-    text-align: left;
-  }
-
-  .cover-words h1 {
-    font-size: clamp(23px, 7vw, 29px);
-    letter-spacing: -.06em;
-  }
-
-  .short-rule {
-    margin: 13px 0;
-  }
-
-  .cover-photo {
-    width: 100%;
-  }
-
-  .cover-photo img {
-    height: clamp(205px, 34vh, 270px);
-  }
-
-  .cover-caption {
-    font-size: 9px;
-  }
-}
-
-/* Màn hình cực nhỏ */
-@media (max-width: 340px) {
-  .cover-words h1 {
-    font-size: 22px;
-  }
-
-  .cover-photo img {
-    height: 200px;
-  }
-}
-
-/* =========================================
-   MOBILE TYPOGRAPHY — REFINED
-========================================= */
-
-@media (max-width: 700px) {
-  /* Chữ nội dung chung */
-  body {
-    font-size: 12px;
-  }
-
-  .kicker {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-  }
-
-  /* Trang bìa */
-  .cover-words h1 {
-    font-size: clamp(25px, 6.5vw, 34px);
-    line-height: 1.05;
-    letter-spacing: -.045em;
-  }
-
-  .name-cover {
-    font-size: 14px;
-  }
-
-  .school-cover {
-    font-size: 7px;
-    letter-spacing: .7px;
-  }
-
-  .cover-date {
-    font-size: 8px;
-  }
-
-  .cover-caption {
-    font-size: 9px;
-    line-height: 1.5;
-  }
-
-  /* Trang thư mời */
-  .letter {
-    padding: 22px 17px;
-  }
-
-  .letter-meta,
-  .letter-foot {
-    font-size: 7px;
-    letter-spacing: 1px;
-  }
-
-  .letter-intro {
-    font-size: 11px;
-  }
-
-  .letter h2 {
-    font-size: clamp(31px, 8vw, 38px);
-  }
-
-  .guest-name {
-    font-size: clamp(28px, 7vw, 34px);
-  }
-
-  .letter-copy {
-    font-size: 12px;
-    line-height: 1.85;
-  }
-
-  .letter-english {
-    font-size: 12px;
-  }
-
-  .letter-sign {
-    font-size: 11px;
-  }
-
-  /* Trang thông tin */
-  .details-heading {
-    font-size: clamp(39px, 9vw, 58px);
-    line-height: 1;
-    letter-spacing: -.04em;
-    text-align: center;
-  }
-
-  .details-page > .kicker {
-    text-align: center;
-  }
-
-  .date-panel strong {
-    font-size: 55px;
-  }
-
-  .date-panel span {
-    font-size: 8px;
-  }
-
-  .date-panel b {
-    font-size: 15px;
-  }
-
-  .location-item strong {
-    font-size: 14px;
-  }
-
-  .detail-label {
-    font-size: 7px;
-  }
-
-  .location-item a {
-    font-size: 8px;
-  }
-
-  .details-note {
-    font-size: 12px;
-  }
-
-  /* Trang album */
-  .album-heading {
-    font-size: clamp(43px, 10vw, 65px);
-    line-height: .95;
-  }
-
-  .album-subtitle {
-    font-size: 14px;
-  }
-
-  .photo-slot figcaption {
-    font-size: 7px;
-  }
-
-  /* Trang liên hệ */
-  .contact-heading {
-    font-size: clamp(48px, 11vw, 68px);
-  }
-
-  .contact-copy {
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .contact-list span {
-    font-size: 8px;
-  }
-
-  .contact-list strong {
-    font-size: 11px;
-  }
-
-  .contact-sign {
-    font-size: 11px;
-  }
-
-  /* Nút */
-  .text-button,
-  .primary-button {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-}
-
-/* Điện thoại nhỏ */
-@media (max-width: 390px) {
-  .cover-words h1 {
-    font-size: 24px;
-  }
-
-  .letter h2 {
-    font-size: 30px;
-  }
-
-  .guest-name {
-    font-size: 28px;
-  }
-
-  .details-heading {
-    font-size: 38px;
-  }
-
-  .album-heading {
-    font-size: 42px;
-  }
-
-  .contact-heading {
-    font-size: 46px;
-  }
-}
-
-/* =========================================
-   ALBUM — THIEN TOAN INSPIRED
-========================================= */
-
-/* Desktop: 3 khung ảnh lệch tầng */
-.three-photos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(12px, 2vw, 24px);
-  width: min(100%, 1000px);
-  margin: 20px auto 30px;
-}
-
-.three-photos .photo-slot {
-  min-width: 0;
-  padding: 9px;
-  background: rgba(250, 244, 234, .94);
-}
-
-.three-photos .photo-slot:nth-child(2) {
-  transform: translateY(22px);
-}
-
-.three-photos .photo-slot img {
-  display: block;
-  width: 100%;
-  height: clamp(190px, 28vw, 340px);
-  object-fit: cover;
-}
-
-/* Điện thoại: ảnh đầu lớn, hai ảnh sau nằm cạnh nhau */
-@media (max-width: 700px) {
-  .album-page {
-    justify-content: flex-start;
-    min-height: 100svh;
-    padding: 25px 5%;
-  }
-
-  .album-heading {
-    font-size: clamp(48px, 12vw, 76px);
-    line-height: .95;
-    margin-bottom: 12px;
-  }
-
-  .three-photos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-    margin: 15px auto 25px;
-  }
-
-  /* Ảnh đầu chiếm trọn chiều ngang */
-  .three-photos .photo-slot:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .three-photos .photo-slot:nth-child(2) {
-    transform: none;
-  }
-
-  .three-photos .photo-slot {
-    padding: 7px;
-  }
-
-  .three-photos .photo-slot img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-  }
-
-  .three-photos .photo-slot:first-child img {
-    aspect-ratio: 16 / 9;
-  }
-
-  .three-photos .photo-slot figcaption {
-    padding: 9px 3px 4px;
-    font-size: 7px;
-    letter-spacing: 1.2px;
-  }
-}
-
-/* Điện thoại rất nhỏ */
-@media (max-width: 360px) {
-  .three-photos {
-    gap: 8px;
-  }
-
-  .three-photos .photo-slot {
-    padding: 5px;
-  }
-
-  .three-photos .photo-slot figcaption {
-    font-size: 6px;
-    letter-spacing: .7px;
   }
 }
