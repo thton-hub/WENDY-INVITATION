@@ -5,31 +5,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f1e7">
+
   <title>Phương Nhi — Graduation Day</title>
   <meta name="description" content="Thư mời tham dự lễ tốt nghiệp của Phương Nhi.">
 
+  <!-- FONT: PHONG CÁCH EDITORIAL GIỐNG THIÊN TOÀN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@400;500;600&display=swap" rel="stylesheet">
 
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600;700&family=Italianno&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- JAVASCRIPT -->
   <script src="script.js" defer></script>
 </head>
 
 <body>
+
   <div class="paper-grain" aria-hidden="true"></div>
 
   <div class="curtain curtain-left" id="curtainLeft" aria-hidden="true"></div>
   <div class="curtain curtain-right" id="curtainRight" aria-hidden="true"></div>
 
-  <!-- NHẠC NỀN: đặt file MP3 vào assets/graduation-song.mp3 -->
+  <!-- NHẠC NỀN -->
+  <!-- Đặt file MP3 tại assets/graduation-song.mp3 -->
   <audio id="bgMusic" preload="none">
     <source src="assets/graduation-song.mp3" type="audio/mpeg">
   </audio>
 
   <main id="site">
 
-    <!-- TRANG 1: BÌA -->
+    <!-- =================================
+         TRANG 1: BÌA
+    ================================== -->
     <section class="page active cover-page" id="page1">
 
       <div class="cover-head">
@@ -40,6 +50,7 @@
       <div class="cover-layout">
 
         <div class="cover-words">
+
           <p class="kicker">A NEW CHAPTER BEGINS</p>
 
           <h1>
@@ -63,12 +74,14 @@
           <p class="cover-caption">
             One chapter ends, another beautiful journey begins.
           </p>
+
         </div>
 
         <figure class="cover-photo">
           <img
             src="assets/phuong-nhi-graduation.jpeg"
             alt="Phương Nhi trong lễ phục tốt nghiệp"
+            loading="eager"
           >
           <figcaption>THE GRADUATION DAY</figcaption>
         </figure>
@@ -86,6 +99,7 @@
         type="button"
         aria-label="Mở thư mời"
       >
+
         <span class="envelope">
           <span class="env-back"></span>
 
@@ -102,12 +116,15 @@
         <span class="tap-label">
           NHẤN VÀO LÁ THƯ ĐỂ MỞ
         </span>
+
       </button>
 
     </section>
 
 
-    <!-- TRANG 2: THƯ MỜI -->
+    <!-- =================================
+         TRANG 2: THƯ MỜI
+    ================================== -->
     <section class="page invitation-page" id="page2">
 
       <div class="page-topline">
@@ -159,6 +176,7 @@
       </article>
 
       <div class="page-actions">
+
         <button class="text-button" data-go="page1" type="button">
           ← QUAY LẠI
         </button>
@@ -166,12 +184,15 @@
         <button class="primary-button" data-go="page3" type="button">
           XEM THÔNG TIN BUỔI LỄ →
         </button>
+
       </div>
 
     </section>
 
 
-    <!-- TRANG 3: THÔNG TIN BUỔI LỄ -->
+    <!-- =================================
+         TRANG 3: THÔNG TIN BUỔI LỄ
+    ================================== -->
     <section class="page details-page" id="page3">
 
       <div class="page-topline">
@@ -207,7 +228,7 @@
           <a
             href="https://maps.app.goo.gl/zFHiQxnbfjpFohZ36"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             OPEN MAP ↗
           </a>
@@ -222,7 +243,7 @@
           <a
             href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             OPEN MAP ↗
           </a>
@@ -237,7 +258,7 @@
           <a
             href="https://maps.app.goo.gl/YRMYHhR6tM6Zr9mb8"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
           >
             OPEN MAP ↗
           </a>
@@ -250,6 +271,7 @@
       </p>
 
       <div class="page-actions">
+
         <button class="text-button" data-go="page2" type="button">
           ← THƯ MỜI
         </button>
@@ -257,12 +279,15 @@
         <button class="primary-button" data-go="page4" type="button">
           ▤ MỞ CUỐN SỔ · XEM ALBUM →
         </button>
+
       </div>
 
     </section>
 
 
-    <!-- TRANG 4: MỘT ẢNH -->
+    <!-- =================================
+         TRANG 4: MỘT ẢNH
+    ================================== -->
     <section class="page album-page" id="page4">
 
       <div class="page-topline">
@@ -282,13 +307,20 @@
       </p>
 
       <div class="photo-grid one-photo-page4">
+
         <figure class="photo-slot">
-          <img src="assets/page4.jpg" alt="Khoảnh khắc đáng nhớ của Phương Nhi">
+          <img
+            src="assets/page4.jpg"
+            alt="Khoảnh khắc đáng nhớ của Phương Nhi"
+            loading="lazy"
+          >
           <figcaption>01 · A MEMORY</figcaption>
         </figure>
+
       </div>
 
       <div class="page-actions">
+
         <button class="text-button" data-go="page3" type="button">
           ← QUAY LẠI
         </button>
@@ -296,12 +328,15 @@
         <button class="primary-button" data-go="page5" type="button">
           LẬT TRANG →
         </button>
+
       </div>
 
     </section>
 
 
-    <!-- TRANG 5: BA ẢNH -->
+    <!-- =================================
+         TRANG 5: BA ẢNH
+    ================================== -->
     <section class="page album-page album-page-five" id="page5">
 
       <div class="page-topline">
@@ -319,23 +354,36 @@
       <div class="photo-grid three-photos">
 
         <figure class="photo-slot">
-          <img src="assets/graduation-01.webp" alt="The ceremony">
+          <img
+            src="assets/graduation-01.jpg"
+            alt="The ceremony"
+            loading="lazy"
+          >
           <figcaption>01 · THE CEREMONY</figcaption>
         </figure>
 
         <figure class="photo-slot">
-          <img src="assets/graduation-02.webp" alt="The moment">
+          <img
+            src="assets/graduation-02.jpg"
+            alt="The moment"
+            loading="lazy"
+          >
           <figcaption>02 · THE MOMENT</figcaption>
         </figure>
 
         <figure class="photo-slot">
-          <img src="assets/graduation-03.webp" alt="The journey">
+          <img
+            src="assets/graduation-03.jpg"
+            alt="The journey"
+            loading="lazy"
+          >
           <figcaption>03 · THE JOURNEY</figcaption>
         </figure>
 
       </div>
 
       <div class="page-actions">
+
         <button class="text-button" data-go="page4" type="button">
           ← QUAY LẠI
         </button>
@@ -343,12 +391,15 @@
         <button class="primary-button" data-go="page6" type="button">
           LẬT TRANG →
         </button>
+
       </div>
 
     </section>
 
 
-    <!-- TRANG 6: COLLAGE SÁU ẢNH -->
+    <!-- =================================
+         TRANG 6: COLLAGE SÁU ẢNH
+    ================================== -->
     <section class="page album-page six-page" id="page6">
 
       <div class="page-topline">
@@ -366,38 +417,39 @@
       <div class="photo-grid artistic-collage">
 
         <figure class="photo-slot portrait">
-          <img src="assets/page6-1.jpg" alt="Memory 01">
+          <img src="assets/page6-1.jpg" alt="Memory 01" loading="lazy">
           <figcaption>MEMORY 01</figcaption>
         </figure>
 
         <figure class="photo-slot landscape">
-          <img src="assets/page6-2.jpg" alt="Memory 02">
+          <img src="assets/page6-2.jpg" alt="Memory 02" loading="lazy">
           <figcaption>MEMORY 02</figcaption>
         </figure>
 
         <figure class="photo-slot landscape">
-          <img src="assets/page6-3.jpg" alt="Memory 03">
+          <img src="assets/page6-3.jpg" alt="Memory 03" loading="lazy">
           <figcaption>MEMORY 03</figcaption>
         </figure>
 
         <figure class="photo-slot portrait">
-          <img src="assets/page6-4.jpg" alt="Memory 04">
+          <img src="assets/page6-4.jpg" alt="Memory 04" loading="lazy">
           <figcaption>MEMORY 04</figcaption>
         </figure>
 
         <figure class="photo-slot portrait">
-          <img src="assets/page6-5.jpg" alt="Memory 05">
+          <img src="assets/page6-5.jpg" alt="Memory 05" loading="lazy">
           <figcaption>MEMORY 05</figcaption>
         </figure>
 
         <figure class="photo-slot landscape">
-          <img src="assets/page6-6.jpg" alt="Memory 06">
+          <img src="assets/page6-6.jpg" alt="Memory 06" loading="lazy">
           <figcaption>MEMORY 06</figcaption>
         </figure>
 
       </div>
 
       <div class="page-actions">
+
         <button class="text-button" data-go="page5" type="button">
           ← QUAY LẠI
         </button>
@@ -405,12 +457,15 @@
         <button class="primary-button" data-go="page7" type="button">
           TRANG CUỐI →
         </button>
+
       </div>
 
     </section>
 
 
-    <!-- TRANG 7: LIÊN HỆ -->
+    <!-- =================================
+         TRANG 7: LIÊN HỆ
+    ================================== -->
     <section class="page contact-page" id="page7">
 
       <div class="page-topline">
@@ -451,6 +506,7 @@
       </p>
 
       <div class="page-actions">
+
         <button class="text-button" data-go="page6" type="button">
           ← ALBUM
         </button>
@@ -458,10 +514,12 @@
         <button class="primary-button" data-go="page1" type="button">
           VỀ TRANG BÌA ↗
         </button>
+
       </div>
 
     </section>
 
   </main>
+
 </body>
 </html>
