@@ -1679,3 +1679,191 @@ body {
     height: 200px;
   }
 }
+
+/* =========================================
+   MOBILE TYPOGRAPHY — REFINED
+========================================= */
+
+@media (max-width: 700px) {
+  /* Chữ nội dung chung */
+  body {
+    font-size: 12px;
+  }
+
+  .kicker {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  /* Trang bìa */
+  .cover-words h1 {
+    font-size: clamp(25px, 6.5vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -.045em;
+  }
+
+  .name-cover {
+    font-size: 14px;
+  }
+
+  .school-cover {
+    font-size: 7px;
+    letter-spacing: .7px;
+  }
+
+  .cover-date {
+    font-size: 8px;
+  }
+
+  .cover-caption {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  /* Trang thư mời */
+  .letter {
+    padding: 22px 17px;
+  }
+
+  .letter-meta,
+  .letter-foot {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .letter-intro {
+    font-size: 11px;
+  }
+
+  .letter h2 {
+    font-size: clamp(31px, 8vw, 38px);
+  }
+
+  .guest-name {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+  .letter-copy {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .letter-english {
+    font-size: 12px;
+  }
+
+  .letter-sign {
+    font-size: 11px;
+  }
+
+  /* Trang thông tin */
+  .details-heading {
+    font-size: clamp(39px, 9vw, 58px);
+    line-height: 1;
+    letter-spacing: -.04em;
+    text-align: center;
+  }
+
+  .details-page > .kicker {
+    text-align: center;
+  }
+
+  .date-panel strong {
+    font-size: 55px;
+  }
+
+  .date-panel span {
+    font-size: 8px;
+  }
+
+  .date-panel b {
+    font-size: 15px;
+  }
+
+  .location-item strong {
+    font-size: 14px;
+  }
+
+  .detail-label {
+    font-size: 7px;
+  }
+
+  .location-item a {
+    font-size: 8px;
+  }
+
+  .details-note {
+    font-size: 12px;
+  }
+
+  /* Trang album */
+  .album-heading {
+    font-size: clamp(43px, 10vw, 65px);
+    line-height: .95;
+  }
+
+  .album-subtitle {
+    font-size: 14px;
+  }
+
+  .photo-slot figcaption {
+    font-size: 7px;
+  }
+
+  /* Trang liên hệ */
+  .contact-heading {
+    font-size: clamp(48px, 11vw, 68px);
+  }
+
+  .contact-copy {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .contact-list span {
+    font-size: 8px;
+  }
+
+  .contact-list strong {
+    font-size: 11px;
+  }
+
+  .contact-sign {
+    font-size: 11px;
+  }
+
+  /* Nút */
+  .text-button,
+  .primary-button {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 390px) {
+  .cover-words h1 {
+    font-size: 24px;
+  }
+
+  .letter h2 {
+    font-size: 30px;
+  }
+
+  .guest-name {
+    font-size: 28px;
+  }
+
+  .details-heading {
+    font-size: 38px;
+  }
+
+  .album-heading {
+    font-size: 42px;
+  }
+
+  .contact-heading {
+    font-size: 46px;
+  }
+}
